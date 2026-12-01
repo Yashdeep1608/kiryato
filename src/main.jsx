@@ -1,0 +1,156 @@
+import React, { useEffect, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { ArrowUpRight, ArrowRight, Check, ChevronDown, Code2, Globe2, HeartPulse, GraduationCap, Lamp, UtensilsCrossed, Instagram, Mail, Menu, MessageCircle, MousePointer2, Play, Sparkles, X, Zap, Megaphone, Layers3 } from 'lucide-react';
+import DecorJourney from './DecorJourney.jsx';
+import MedicalJourney from './MedicalJourney.jsx';
+import FoodJourney from './FoodJourney.jsx';
+import EducationJourney from './EducationJourney.jsx';
+import './style.css';
+
+const email = 'kriyato.it.solutions@gmail.com';
+const whatsapp = 'https://wa.me/919352028422?text=Hi%20Kriyato%2C%20I%27d%20like%20to%20discuss%20a%20project.';
+const enquiry = `mailto:${email}?subject=Project%20enquiry%20for%20Kriyato`;
+
+const sectors = [
+  { id: 'medical', name: 'Medical & wellness', icon: HeartPulse, className: 'medical', eyebrow: 'Care, made easier to find', title: 'A calmer way to connect patients with care.', features: ['Services and specialities', 'Appointment enquiry', 'Clinic hours and location'], brand: 'Aarogya Care', tag: 'Clinic concept' },
+  { id: 'education', name: 'Education', icon: GraduationCap, className: 'education', eyebrow: 'Learn, practise and improve', title: 'A connected home for courses, resources and student progress.', features: ['Teacher video playlists', 'Free and paid material previews', 'Papers and marks'], brand: 'Udaan Learning Studio', tag: 'Coaching concept' },
+  { id: 'decor', name: 'Decor & interiors', icon: Lamp, className: 'decor', eyebrow: 'Spaces with a story', title: 'Turn a beautiful portfolio into real conversations.', features: ['Project showcase', 'Service details', 'Consultation request'], brand: 'Mitti & Form', tag: 'Studio concept' },
+  { id: 'food', name: 'Food & hospitality', icon: UtensilsCrossed, className: 'food', eyebrow: 'From the sweet box to the sales desk', title: 'A local misthan bhandar, connected from order to inventory.', features: ['Sweet shop menu', 'Purchases and production', 'Daily sales analytics'], brand: 'Madhur Misthan Bhandar', tag: 'Sweet shop concept' },
+];
+
+const services = [
+  { number: '01', icon: Globe2, title: 'Websites that work', text: 'A distinctive, mobile-first home for your business with a clear path from first visit to enquiry.', tags: ['Business websites', 'Landing pages', 'Portfolio sites'] },
+  { number: '02', icon: Layers3, title: 'Better enquiry flows', text: 'Connect forms, WhatsApp, and follow-up steps so an interested customer does not disappear into an inbox.', tags: ['Lead capture', 'Automation', 'AI assistance'] },
+  { number: '03', icon: Megaphone, title: 'Marketing with a plan', text: 'Campaign pages, Meta ad setup, content and page management built around an offer people can understand.', tags: ['Instagram & Facebook', 'Campaigns', 'Social pages'] },
+];
+
+function Logo({ light = false }) {
+  return <a className={`logo ${light ? 'logo-light' : ''}`} href="#top" aria-label="Kriyato home"><img src="./assets/logos/logo3.png" alt="" /><span>KRIYATO<span className="logo-dot">.</span></span></a>;
+}
+
+function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  return <header className="site-header"><div className="container header-inner">
+    <Logo />
+    <nav className={open ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
+      <a href="#services" onClick={() => setOpen(false)}>What we do</a>
+      <a href="#concepts" onClick={() => setOpen(false)}>Explore concepts</a>
+      <a href="#process" onClick={() => setOpen(false)}>How it works</a>
+      <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
+    </nav>
+    <a className="header-cta" href={whatsapp} target="_blank" rel="noreferrer">Let's talk <ArrowUpRight size={16} /></a>
+    <button className="menu-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+  </div></header>;
+}
+
+function Hero() {
+  return <section id="top" className="hero"><div className="hero-glow" /><div className="container hero-grid">
+    <div className="hero-copy"><div className="eyebrow light"><span className="eyebrow-line" /> INDEPENDENT DIGITAL STUDIO · RAJASTHAN</div>
+      <h1>Your business has a story.<br /><em>Let's make it move.</em></h1>
+      <p>Websites, smarter enquiry flows, and digital campaigns for businesses ready to be found, trusted, and contacted.</p>
+      <div className="hero-actions"><a className="button button-primary" href="#concepts">Explore what we can build <ArrowUpRight size={18} /></a><a className="button button-ghost" href="#contact">Tell us your idea <ArrowRight size={18} /></a></div>
+      <div className="hero-note"><span className="mini-orbit"><Sparkles size={14} /></span><span>Built around your customers. Made to feel like your business.</span></div>
+    </div>
+    <div className="hero-visual" aria-label="Illustration of a website turning visits into enquiries">
+      <div className="visual-grid" />
+      <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
+      <div className="mock-browser"><div className="browser-top"><div className="browser-dots"><i /><i /><i /></div><span>yourbusiness.in</span><span className="browser-symbol">✳</span></div>
+        <div className="browser-content"><span className="browser-label">YOUR DIGITAL FRONT DOOR</span><div className="browser-headline">A better first<br /><i>impression.</i></div><div className="browser-text"><b /><b /><b /></div><div className="browser-button">Let's connect <ArrowUpRight size={12} /></div></div>
+        <div className="browser-card"><div className="browser-card-icon"><MessageCircle size={19} /></div><div><strong>New enquiry</strong><small>Let's talk about my project...</small></div><span className="pulse-dot" /></div>
+      </div>
+      <div className="floating-tile tile-top"><MousePointer2 size={16} /> From visit to conversation</div>
+      <div className="floating-tile tile-bottom"><span className="tile-spark">✦</span> Made for real businesses</div>
+    </div>
+  </div><div className="hero-bottom container"><span>STRATEGY</span><i /><span>DESIGN</span><i /><span>BUILD</span><i /><span>GROWTH</span><div className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div></div></section>;
+}
+
+function Intro() {
+  return <section className="intro section-pad"><div className="container intro-grid"><div><span className="eyebrow"><span className="eyebrow-line" /> WHAT KRIYATO IS</span><h2>Good digital work starts with understanding <span>your business.</span></h2></div><div className="intro-right"><p>Some businesses need a website that explains what they do. Others need a better way to manage enquiries, launch a campaign, or follow up. We bring the right pieces together around the problem in front of you.</p><div className="intro-small"><span className="asterisk">✳</span><span>Thoughtful work. Clear scope. Room to grow.</span></div></div></div></section>;
+}
+
+function Services() {
+  return <section id="services" className="services section-pad"><div className="container"><div className="section-heading"><div><span className="eyebrow"><span className="eyebrow-line" /> WHAT WE CAN DO</span><h2>Built for the next<br /><span>step of your business.</span></h2></div><p>Start with what matters now. Add more when there is a reason to.</p></div><div className="service-grid">{services.map((service) => <article className="service-card" key={service.number}><div className="service-top"><span>{service.number} / 03</span><service.icon size={28} strokeWidth={1.5} /></div><div><h3>{service.title}</h3><p>{service.text}</p><div className="service-tags">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div></article>)}</div><div className="service-foot"><div><Sparkles size={19} /><strong>Have a different challenge?</strong><span>Let's understand it and decide what to build.</span></div><a href={enquiry}>Start a conversation <ArrowUpRight size={17} /></a></div></div></section>;
+}
+
+function PreviewArt({ sector, large = false }) {
+  return <div className={`preview-art ${sector.className} ${large ? 'preview-art-large' : ''}`}><div className="preview-art-top"><span className="preview-brand-mark"><sector.icon size={15} /></span><span className="preview-brand-name">{sector.brand}</span><span className="preview-nav-text">About&nbsp;&nbsp; Services&nbsp;&nbsp; Contact</span></div><div className="preview-art-body"><div className="preview-art-copy"><small>{sector.eyebrow}</small><strong>{sector.title}</strong><span>Explore services <ArrowUpRight size={12} /></span></div><div className="preview-art-shape"><sector.icon strokeWidth={1} /></div></div><div className="preview-art-bottom"><span>Thoughtful by design</span><span>Discover more ↗</span></div></div>;
+}
+
+function Concepts({ onSelect }) {
+  return <section id="concepts" className="concepts section-pad"><div className="container"><div className="section-heading concepts-heading"><div><span className="eyebrow"><span className="eyebrow-line" /> IDEAS YOU CAN EXPLORE</span><h2>See the possibilities<br /><span>before you begin.</span></h2></div><p>Four interactive concept previews show how different businesses can turn a visit into a useful next step.</p></div><div className="concept-grid">{sectors.map((sector) => <button type="button" className="concept-card" key={sector.id} onClick={() => onSelect(sector.id)} aria-label={`Open ${sector.name} concept preview`}><PreviewArt sector={sector} /><div className="concept-card-bottom"><div><span>CONCEPT PREVIEW · {sector.tag.toUpperCase()}</span><h3>{sector.name}</h3></div><span className="concept-arrow"><ArrowUpRight size={22} /></span></div></button>)}</div><p className="concept-disclaimer"><Sparkles size={15} /> These are fictional demo businesses created to show our approach. They are not client projects.</p></div></section>;
+}
+
+function Process() {
+  const steps = [
+    { title: 'We listen first', text: 'Tell us what you offer, who you want to reach, and where the current journey feels stuck.' },
+    { title: 'We shape a clear plan', text: 'You get a focused scope, a practical timeline, and an understanding of what happens next.' },
+    { title: 'We build and refine', text: 'See the work as it develops, give feedback, and launch something you can confidently use.' },
+    { title: 'We keep improving', text: 'As you learn what customers respond to, we can help with updates, campaigns, and better follow-up.' },
+  ];
+  return <section id="process" className="process section-pad"><div className="container process-grid"><div className="process-intro"><span className="eyebrow light"><span className="eyebrow-line" /> OUR APPROACH</span><h2>No mystery.<br /><span>Just good work,</span><br />step by step.</h2><p>A straightforward process makes it easier to make decisions, stay involved, and know what you're getting.</p><a className="text-link light-link" href="#contact">Let's plan your project <ArrowUpRight size={17} /></a></div><div className="steps">{steps.map((step, i) => <div className="step" key={step.title}><span className="step-index">0{i + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div><span className="step-dot" /></div>)}</div></div></section>;
+}
+
+function Why() {
+  return <section className="why section-pad"><div className="container why-grid"><div className="why-card"><div className="why-card-top"><span>THE KRIYATO APPROACH</span><span>✳</span></div><div className="why-graphic"><div className="graphic-ring ring-a" /><div className="graphic-ring ring-b" /><div className="graphic-core">K<span>.</span></div><span className="graphic-label label-one">Clarity</span><span className="graphic-label label-two">Craft</span><span className="graphic-label label-three">Momentum</span></div><div className="why-card-bottom">Made to be useful, not just impressive.</div></div><div className="why-copy"><span className="eyebrow"><span className="eyebrow-line" /> WHY WORK WITH US</span><h2>Digital should feel like progress. <span>Not another thing to manage.</span></h2><p>We're a hands-on studio. That means the work starts with your real needs and stays connected to the people you want to reach.</p><ul><li><Check size={18} /> A clear purpose behind each page and feature</li><li><Check size={18} /> Direct conversations and practical decisions</li><li><Check size={18} /> A foundation you can improve as your business grows</li></ul></div></div></section>;
+}
+
+function Faq() {
+  const items = [
+    ['Do I need to know exactly what I want?', 'No. Tell us about your business, customers, and current challenge. We can help shape a focused first project.'],
+    ['Can you help after the website is live?', 'Yes. We can discuss ongoing updates, enquiry workflows, social content, or campaign management as separately scoped work.'],
+    ['Are the businesses in your previews real clients?', 'No. The previews are fictional concept demos created by Kriyato to show possible design and customer journeys.'],
+    ['Can you run Instagram or Facebook ads for us?', 'We can plan and manage a defined campaign. Your business owns its ad account and pays the media budget directly. Results depend on the offer, audience, budget, and follow-up.'],
+  ];
+  return <section className="faq section-pad"><div className="container faq-grid"><div><span className="eyebrow"><span className="eyebrow-line" /> COMMON QUESTIONS</span><h2>Let's make things <span>clear.</span></h2><p>Good projects begin with the right questions.</p></div><div className="faq-list">{items.map(([q, a]) => <details key={q}><summary>{q}<ChevronDown size={20} /></summary><p>{a}</p></details>)}</div></div></section>;
+}
+
+function Contact() {
+  return <section id="contact" className="contact section-pad"><div className="container contact-panel"><div className="contact-orb" /><div className="contact-copy"><span className="eyebrow light"><span className="eyebrow-line" /> LET'S BUILD SOMETHING USEFUL</span><h2>Have a business idea<br />that needs to <em>move?</em></h2><p>Tell us what you're building or what isn't working yet. We'll start with a conversation.</p><div className="contact-actions"><a className="button button-primary" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Chat on WhatsApp <ArrowUpRight size={18} /></a><a className="button button-outline" href={enquiry}><Mail size={18} /> Send an email</a></div></div><div className="contact-aside"><span>START WITH A CONVERSATION</span><div className="contact-symbol">✳</div><p>Websites<br />Digital campaigns<br />Enquiry systems<br />AI & automation</p></div></div></section>;
+}
+
+function Footer() {
+  return <footer className="footer"><div className="container"><div className="footer-main"><div><Logo light /><p>Thoughtful digital work for businesses ready to move forward.</p></div><div className="footer-links"><div><strong>Explore</strong><a href="#services">What we do</a><a href="#concepts">Concept previews</a><a href="#process">Our approach</a></div><div><strong>Connect</strong><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><a href={`mailto:${email}`}>Email</a><a href="https://instagram.com/kriyato.it.solutions" target="_blank" rel="noreferrer">Instagram</a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Kriyato. Built with intention.</span><span>Rajasthan, India · Working everywhere</span></div></div></footer>;
+}
+
+const demoContent = {
+  medical: { hero: 'Care that feels close to home.', supporting: 'A welcoming digital front door for people looking for the right care.', cta: 'Request an appointment', blocks: ['General consultation', 'Preventive care', 'Wellness support'], note: 'A simple appointment enquiry, service details, and location details help patients take the next step.' },
+  education: { hero: 'Your next chapter starts here.', supporting: 'Discover a place to learn, practice, and build confidence.', cta: 'Enquire about a course', blocks: ['Foundation programmes', 'Skill-based learning', 'Mentor support'], note: 'Course pathways, batch information, and an admissions form make choices easier for students and parents.' },
+  decor: { hero: 'Spaces with room for your story.', supporting: 'Considered interiors shaped around how you live and work.', cta: 'Plan a consultation', blocks: ['Residential spaces', 'Commercial interiors', 'Styling and details'], note: 'Project imagery, service explanations, and a consultation request turn interest into a useful brief.' },
+  food: { hero: 'Good food. Good company.', supporting: 'A table, a flavour, and a reason to come back.', cta: 'Explore the menu', blocks: ['Signature plates', 'Seasonal specials', 'Gather around'], note: 'Menu highlights, opening hours, and a reservation or order enquiry make the next visit easy.' },
+};
+
+function PreviewModal({ id, onClose, onChange }) {
+  const sector = sectors.find((item) => item.id === id);
+  const demo = demoContent[id];
+  const [selected, setSelected] = useState(0);
+  useEffect(() => { setSelected(0); }, [id]);
+  useEffect(() => {
+    if (!id) return;
+    const onKey = (event) => { if (event.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = previous; };
+  }, [id, onClose]);
+  if (!sector) return null;
+  return <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div className="modal-toolbar"><div><span className="modal-kicker">INTERACTIVE CONCEPT · FICTIONAL BUSINESS</span><h2 id="modal-title">{sector.name} website concept</h2></div><button type="button" onClick={onClose} aria-label="Close preview"><X size={22} /></button></div><div className={`demo-site ${sector.className}`}><div className="demo-nav"><div className="demo-logo"><sector.icon size={20} /><strong>{sector.brand}</strong></div><span>About&nbsp;&nbsp;&nbsp; Services&nbsp;&nbsp;&nbsp; Contact</span><span className="demo-nav-button">Get in touch</span></div><div className="demo-hero"><div className="demo-hero-copy"><span className="demo-eyebrow">{sector.eyebrow.toUpperCase()}</span><h3>{demo.hero}</h3><p>{demo.supporting}</p><button type="button" onClick={() => document.getElementById('demo-detail')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}>{demo.cta} <ArrowUpRight size={17} /></button></div><div className="demo-hero-art"><div className="demo-art-circle"><sector.icon strokeWidth={1} /></div><span>{sector.brand}</span></div></div><div className="demo-detail" id="demo-detail"><div><span className="demo-eyebrow">EXPLORE THE EXPERIENCE</span><h4>Made for the way customers choose.</h4><p>{demo.note}</p></div><div className="demo-options">{demo.blocks.map((block, index) => <button className={selected === index ? 'selected' : ''} type="button" key={block} onClick={() => setSelected(index)}><span>0{index + 1}</span>{block}<ArrowUpRight size={16} /></button>)}<div className="demo-option-detail"><Check size={17} /> {demo.blocks[selected]} — a dedicated section with useful details and a clear next step.</div></div></div></div><div className="modal-footer"><span><Sparkles size={16} /> Concept demonstration by Kriyato. No client or result is implied.</span><a href={enquiry}>Build something like this <ArrowUpRight size={17} /></a></div></div></div>;
+}
+
+function App() {
+  const [preview, setPreview] = useState(null);
+  const demo = new URLSearchParams(window.location.search).get('demo');
+  if (demo === 'decor') return <DecorJourney />;
+  if (demo === 'medical') return <MedicalJourney />;
+  if (demo === 'food') return <FoodJourney />;
+  if (demo === 'education') return <EducationJourney />;
+  const openPreview = (id) => {
+    if (id === 'decor') window.location.href = '?demo=decor';
+    else if (id === 'medical') window.location.href = '?demo=medical';
+    else if (id === 'food') window.location.href = '?demo=food';
+    else if (id === 'education') window.location.href = '?demo=education';
+    else setPreview(id);
+  };
+  return <><SiteHeader /><main><Hero /><Intro /><Services /><Concepts onSelect={openPreview} /><Process /><Why /><Faq /><Contact /></main><Footer /><PreviewModal id={preview} onClose={() => setPreview(null)} /></>;
+}
+
+createRoot(document.getElementById('root')).render(<App />);
