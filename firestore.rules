@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validLead() {
+      let d = request.resource.data;
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && d.keys().hasOnly([
+          'name', 'email', 'phone', 'contactMethod', 'service', 'message',
+          'sourceDemo', 'interests', 'utmSource', 'utmMedium', 'utmCampaign',
+          'agreed', 'authUid', 'schemaVersion', 'submittedAt'
+        ])
+        && d.keys().hasAll([
+          'name', 'email', 'phone', 'contactMethod', 'service', 'message',
+          'sourceDemo', 'interests', 'utmSource', 'utmMedium', 'utmCampaign',
+          'agreed', 'authUid', 'schemaVersion', 'submittedAt'
+        ])
+        && d.authUid == request.auth.uid
+        && d.schemaVersion == '1'
+        && d.agreed == true
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 100
+        && d.email is string && d.email.size() <= 160
+        && d.phone is string && d.phone.size() <= 20
+        && d.contactMethod in ['email', 'whatsapp']
+        && ((d.contactMethod == 'email' && d.email.size() >= 5 && d.phone == '')
+          || (d.contactMethod == 'whatsapp' && d.phone.size() >= 10 && d.email == ''))
+        && d.service in ['Website', 'AI solution', 'Automation', 'Marketing', 'Other']
+        && d.message is string && d.message.size() >= 20 && d.message.size() <= 2000
+        && d.sourceDemo in ['home', 'decor', 'medical', 'food', 'education', 'ai']
+        && d.interests is string && d.interests.size() <= 160
+        && d.utmSource is string && d.utmSource.size() <= 80
+        && d.utmMedium is string && d.utmMedium.size() <= 80
+        && d.utmCampaign is string && d.utmCampaign.size() <= 80
+        && d.submittedAt is timestamp;
+    }
+
+    match /leads/{leadId} {
+      allow create: if validLead();
+      allow get, list, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,52 @@
+import React, { useEffect, useState } from 'react';
+import { ArrowUpRight, Check, Instagram, Mail, MessageCircle, Send, X } from 'lucide-react';
+import { analyticsChoice, analyticsReady, attribution, currentDemo, getInterests, setAnalyticsChoice, startPageTracking, trackEvent } from './analytics.js';
+import { analyticsConfigured, leadsConfigured } from './firebaseConfig.js';
+import { services, submitLead } from './leadService.js';
+import './lead-widget.css';
+
+const email = 'kriyato.it.solutions@gmail.com';
+const whatsapp = 'https://wa.me/919352028422?text=Hi%20Kriyato%2C%20I%27d%20like%20to%20discuss%20a%20project.';
+const instagram = 'https://instagram.com/kriyato.it.solutions';
+const initialForm = () => ({ name: '', email: '', phone: '', contactMethod: 'whatsapp', service: currentDemo() === 'ai' ? 'AI solution' : 'Website', message: '', agreed: false, website: '' });
+
+export default function LeadWidget() {
+  const [open, setOpen] = useState(false);
+  const [choice, setChoice] = useState(analyticsChoice);
+  const [form, setForm] = useState(initialForm);
+  const [status, setStatus] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => { if (choice === 'accepted') return startPageTracking(); return undefined; }, [choice]);
+  useEffect(() => { attribution(); }, []);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => { if (event.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const saveChoice = (next) => { setAnalyticsChoice(next); setChoice(next); };
+  const set = (key, value) => setForm((previous) => ({ ...previous, [key]: value }));
+  const submit = async (event) => {
+    event.preventDefault();
+    setStatus(null);
+    setSubmitting(true);
+    try {
+      await submitLead({ ...form, sourceDemo: currentDemo(), interests: analyticsReady() ? getInterests().join(', ') : '', ...attribution() });
+      setStatus({ type: 'success', text: 'Your enquiry was saved. Kriyato can reply using the contact method you selected.' });
+      trackEvent('lead_submit', { demo: currentDemo(), service: form.service });
+      setForm(initialForm());
+    } catch (error) {
+      setStatus({ type: 'error', text: error.message });
+      trackEvent('lead_error', { demo: currentDemo() });
+    } finally { setSubmitting(false); }
+  };
+
+  return <>
+    {!open && <button className="lead-fab" type="button" onClick={() => { setOpen(true); trackEvent('demo_action', { demo: currentDemo(), action: 'open_enquiry' }); }} aria-label="Enquire with Kriyato"><MessageCircle size={19} /><span>Enquire with Kriyato</span></button>}
+    {open && <div className="lead-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setOpen(false); }}><div className="lead-dialog" role="dialog" aria-modal="true" aria-labelledby="lead-title"><div className="lead-dialog-head"><div><span>✳ KRIYATO / PROJECT ENQUIRY</span><h2 id="lead-title">Let’s discuss what you need.</h2><p>Tell us about your business. We’ll use your details only to respond to this enquiry.</p></div><button type="button" onClick={() => setOpen(false)} aria-label="Close enquiry form"><X size={20} /></button></div><div className="lead-dialog-body"><div className="lead-contact-options"><a href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp <ArrowUpRight size={15} /></a><a href={`mailto:${email}?subject=Project%20enquiry%20for%20Kriyato`}><Mail size={17} /> Email <ArrowUpRight size={15} /></a><a href={instagram} target="_blank" rel="noreferrer"><Instagram size={17} /> Instagram <ArrowUpRight size={15} /></a></div><div className="lead-divider">OR SEND AN ENQUIRY</div>{!leadsConfigured && <p className="lead-unconnected">The Firebase form is prepared but not connected yet. Use WhatsApp, email, or Instagram for now.</p>}<form onSubmit={submit}><div className="lead-form-two"><label>Your name<input value={form.name} onChange={(event) => set('name', event.target.value)} maxLength="100" autoComplete="name" required /></label><label>Service<select value={form.service} onChange={(event) => set('service', event.target.value)}>{services.map((item) => <option key={item}>{item}</option>)}</select></label></div><div className="lead-method"><span>Reply to me on</span><label><input type="radio" name="contactMethod" checked={form.contactMethod === 'whatsapp'} onChange={() => set('contactMethod', 'whatsapp')} /> WhatsApp</label><label><input type="radio" name="contactMethod" checked={form.contactMethod === 'email'} onChange={() => set('contactMethod', 'email')} /> Email</label></div>{form.contactMethod === 'whatsapp' ? <label>WhatsApp number<input type="tel" value={form.phone} onChange={(event) => set('phone', event.target.value)} maxLength="20" autoComplete="tel" placeholder="e.g. 919876543210" required /></label> : <label>Email address<input type="email" value={form.email} onChange={(event) => set('email', event.target.value)} maxLength="160" autoComplete="email" required /></label>}<label>What do you want to build or improve?<textarea value={form.message} onChange={(event) => set('message', event.target.value)} maxLength="2000" rows="4" placeholder="Tell us about your business, goal, and timeline." required /></label><label className="lead-honeypot" aria-hidden="true">Website<input tabIndex="-1" autoComplete="off" value={form.website} onChange={(event) => set('website', event.target.value)} /></label><label className="lead-agree"><input type="checkbox" checked={form.agreed} onChange={(event) => set('agreed', event.target.checked)} required /><span>I agree to share these details with Kriyato so they can respond to my enquiry. <a href="./privacy.html" target="_blank" rel="noreferrer">Privacy details</a></span></label>{status && <div className={`lead-status lead-${status.type}`} role="status">{status.type === 'success' && <Check size={17} />}{status.text}</div>}<button className="lead-submit" type="submit" disabled={!leadsConfigured || submitting}>{submitting ? 'Sending…' : 'Send enquiry'} <Send size={16} /></button></form></div></div></div>}
+    {analyticsConfigured && choice === null && <div className="lead-consent" role="region" aria-label="Analytics choice"><div><strong>Help us improve Kriyato</strong><p>Allow usage analytics to see which demos and features people explore. We do not send form details as analytics events. Your choice does not affect the site.</p></div><div><button type="button" onClick={() => saveChoice('declined')}>No thanks</button><button type="button" onClick={() => saveChoice('accepted')}>Allow analytics</button></div></div>}
+    {analyticsConfigured && choice !== null && <button className="lead-privacy-toggle" type="button" onClick={() => saveChoice(choice === 'accepted' ? 'declined' : 'accepted')} aria-label={`Analytics ${choice === 'accepted' ? 'on' : 'off'}. Change setting.`}>Analytics: {choice === 'accepted' ? 'On' : 'Off'}</button>}
+  </>;
+}

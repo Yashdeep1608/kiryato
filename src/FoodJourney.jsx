@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BarChart3, Check, ChevronRight, ClipboardList, Factory, Package, Plus, RotateCcw, ShoppingBag, Store, Truck, X } from 'lucide-react';
 import { createSeedState, dailyStats, dayKey, ingredients, lastSevenDays, produceBatch, products, purchaseIngredient, sellProducts } from './foodModel.js';
+import { trackEvent } from './analytics.js';
 import './food.css';
 
 const STORAGE_KEY = 'kriyato.food-journey.v1';
@@ -24,6 +25,20 @@ function SweetArt({ type }) {
 
 function Shopfront({ state, onOrder, notice, setNotice }) {
   const [cart, setCart] = useState({});
+  const cartRef = useRef({});
+  const orderedRef = useRef(false);
+  const abandonReportedRef = useRef(false);
+  useEffect(() => {
+    const abandoned = () => {
+      const entries = Object.entries(cartRef.current).filter(([, amount]) => amount > 0);
+      if (!orderedRef.current && !abandonReportedRef.current && entries.length) {
+        abandonReportedRef.current = true;
+        trackEvent('demo_cart_abandon', { demo: 'food', quantity: entries.reduce((sum, [, amount]) => sum + amount, 0) });
+      }
+    };
+    window.addEventListener('pagehide', abandoned);
+    return () => { window.removeEventListener('pagehide', abandoned); abandoned(); };
+  }, []);
   const [weight, setWeight] = useState({ laddu: 0.5, katli: 0.25, 'milk-cake': 0.5 });
   const lines = products.filter((p) => cart[p.id] > 0).map((p) => ({ productId: p.id, quantity: Number(cart[p.id].toFixed(3)) }));
   const total = lines.reduce((sum, line) => sum + line.quantity * products.find((p) => p.id === line.productId).price, 0);
@@ -31,17 +46,28 @@ function Shopfront({ state, onOrder, notice, setNotice }) {
     const amount = Number(weight[id]);
     const next = Number(((cart[id] || 0) + amount).toFixed(3));
     if (next > state.finished[id].stock) { setNotice({ type: 'error', text: `Only ${qty(state.finished[id].stock)} of ${productName(id)} is available in this demo.` }); return; }
-    setCart({ ...cart, [id]: next });
+    const updated = { ...cart, [id]: next };
+    cartRef.current = updated;
+    orderedRef.current = false;
+    abandonReportedRef.current = false;
+    setCart(updated);
+    trackEvent('demo_cart_add', { demo: 'food', item_id: id, quantity: amount });
+    if (Object.values(cart).every((value) => !value)) trackEvent('intent_signal', { demo: 'food', action: 'sample_cart_started' });
     setNotice(null);
   };
   const placeOrder = () => {
-    if (onOrder({ lines, channel: 'Online demo', payment: 'Demo checkout' })) setCart({});
+    if (onOrder({ lines, channel: 'Online demo', payment: 'Demo checkout' })) {
+      orderedRef.current = true;
+      cartRef.current = {};
+      trackEvent('demo_order', { demo: 'food', quantity: lines.reduce((sum, line) => sum + line.quantity, 0), value: total });
+      setCart({});
+    }
   };
   return <>
     <section className="fj-shop-hero"><div className="fj-container fj-hero-grid"><div><span className="fj-eyebrow">THE LOCAL SWEET SHOP · A KRIYATO CONCEPT</span><h1>Every celebration<br />deserves a little <em>meetha.</em></h1><p>Freshly made favourites for the everyday moments worth sharing. Explore the menu and try a sample order.</p><a className="fj-button fj-button-light" href="#fj-menu">Explore sweets <ArrowRight size={18} /></a><div className="fj-hero-detail"><span>✦ Made with care</span><span>✦ Shared with joy</span><span>✦ Fictional demo</span></div></div><div className="fj-hero-art"><div className="fj-hero-plate"><SweetArt type="laddu" /></div><span className="fj-hero-stamp">A LITTLE<br />SWEETER<br />EVERY DAY ✴</span></div></div></section>
     <section className="fj-intro fj-container"><div><span className="fj-kicker">WELCOME TO MADHUR</span><h2>A taste of home,<br /><em>beautifully shared.</em></h2></div><p>This fictional misthan bhandar shows how a neighbourhood shop could present its sweets online while keeping purchases, batches, sales and stock connected behind the counter.</p></section>
     <section id="fj-menu" className="fj-menu-section"><div className="fj-container"><div className="fj-section-heading"><div><span className="fj-kicker">OUR SAMPLE MENU</span><h2>The favourites table.</h2></div><span>Prices and stock are illustrative.</span></div><div className="fj-product-grid">{products.map((product) => <article className="fj-product" key={product.id}><SweetArt type={product.id} /><div className="fj-product-body"><span className="fj-hindi">{product.hindi}</span><div className="fj-product-title"><h3>{product.name}</h3><strong>{rupees(product.price)} <small>/ kg</small></strong></div><p>{product.description}</p><div className="fj-stock-note"><span className={state.finished[product.id].stock < 0.25 ? 'fj-dot-low' : ''} /> {qty(state.finished[product.id].stock)} available</div><div className="fj-product-action"><label>Pack size <select aria-label={`${product.name} pack size`} value={weight[product.id]} onChange={(event) => setWeight({ ...weight, [product.id]: Number(event.target.value) })}><option value="0.25">250 g</option><option value="0.5">500 g</option><option value="1">1 kg</option></select></label><button type="button" onClick={() => add(product.id)} disabled={state.finished[product.id].stock < 0.25}><Plus size={17} /> Add</button></div></div></article>)}</div></div></section>
-    <section className="fj-cart-section"><div className="fj-container fj-cart-grid"><div><span className="fj-kicker">TRY THE JOURNEY</span><h2>Your sweet box.</h2><p>Place a sample order to see stock and the owner’s sales desk update together. Nothing is purchased or sent.</p></div><div className="fj-cart"><div className="fj-cart-head"><ShoppingBag size={20} /><strong>Sample order</strong><span>{lines.length} items</span></div>{lines.length ? lines.map((line) => <div className="fj-cart-line" key={line.productId}><div><strong>{productName(line.productId)}</strong><small>{qty(line.quantity)}</small></div><strong>{rupees(line.quantity * products.find((p) => p.id === line.productId).price)}</strong><button type="button" aria-label={`Remove ${productName(line.productId)}`} onClick={() => setCart({ ...cart, [line.productId]: 0 })}><X size={17} /></button></div>) : <p className="fj-cart-empty">Choose a sweet above to fill the box.</p>}<div className="fj-cart-total"><span>Total</span><strong>{rupees(total)}</strong></div><button className="fj-button fj-button-dark fj-wide" type="button" disabled={!lines.length} onClick={placeOrder}>Place sample order <ArrowRight size={17} /></button></div></div></section>
+    <section className="fj-cart-section"><div className="fj-container fj-cart-grid"><div><span className="fj-kicker">TRY THE JOURNEY</span><h2>Your sweet box.</h2><p>Place a sample order to see stock and the owner’s sales desk update together. Nothing is purchased or sent.</p></div><div className="fj-cart"><div className="fj-cart-head"><ShoppingBag size={20} /><strong>Sample order</strong><span>{lines.length} items</span></div>{lines.length ? lines.map((line) => <div className="fj-cart-line" key={line.productId}><div><strong>{productName(line.productId)}</strong><small>{qty(line.quantity)}</small></div><strong>{rupees(line.quantity * products.find((p) => p.id === line.productId).price)}</strong><button type="button" aria-label={`Remove ${productName(line.productId)}`} onClick={() => { const updated = { ...cart, [line.productId]: 0 }; cartRef.current = updated; setCart(updated); }}><X size={17} /></button></div>) : <p className="fj-cart-empty">Choose a sweet above to fill the box.</p>}<div className="fj-cart-total"><span>Total</span><strong>{rupees(total)}</strong></div><button className="fj-button fj-button-dark fj-wide" type="button" disabled={!lines.length} onClick={placeOrder}>Place sample order <ArrowRight size={17} /></button></div></div></section>
     {notice && <div className={`fj-toast fj-toast-${notice.type}`} role="status"><span>{notice.text}</span><button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><X size={16} /></button></div>}
   </>;
 }

@@ -5,7 +5,10 @@ import DecorJourney from './DecorJourney.jsx';
 import MedicalJourney from './MedicalJourney.jsx';
 import FoodJourney from './FoodJourney.jsx';
 import EducationJourney from './EducationJourney.jsx';
+import AIJourney from './AIJourney.jsx';
+import LeadWidget from './LeadWidget.jsx';
 import './style.css';
+import './ai-home.css';
 
 const email = 'kriyato.it.solutions@gmail.com';
 const whatsapp = 'https://wa.me/919352028422?text=Hi%20Kriyato%2C%20I%27d%20like%20to%20discuss%20a%20project.';
@@ -70,6 +73,10 @@ function Intro() {
 
 function Services() {
   return <section id="services" className="services section-pad"><div className="container"><div className="section-heading"><div><span className="eyebrow"><span className="eyebrow-line" /> WHAT WE CAN DO</span><h2>Built for the next<br /><span>step of your business.</span></h2></div><p>Start with what matters now. Add more when there is a reason to.</p></div><div className="service-grid">{services.map((service) => <article className="service-card" key={service.number}><div className="service-top"><span>{service.number} / 03</span><service.icon size={28} strokeWidth={1.5} /></div><div><h3>{service.title}</h3><p>{service.text}</p><div className="service-tags">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div></article>)}</div><div className="service-foot"><div><Sparkles size={19} /><strong>Have a different challenge?</strong><span>Let's understand it and decide what to build.</span></div><a href={enquiry}>Start a conversation <ArrowUpRight size={17} /></a></div></div></section>;
+}
+
+function AIShowcase() {
+  return <section className="ai-showcase"><div className="container ai-showcase-grid"><div><span className="eyebrow light"><span className="eyebrow-line" /> AI SOLUTIONS IN ACTION</span><h2>Useful AI begins with<br /><em>a real business task.</em></h2><p>See how an existing model can work with your business knowledge and tools to prepare the next step, while your team stays in control.</p><a className="button button-primary" href="?demo=ai">Explore the AI workflow demo <ArrowUpRight size={17} /></a><small>Scripted concept preview · no live model connected</small></div><div className="ai-showcase-flow"><div><span>01 / REQUEST</span><strong>A customer asks a question</strong></div><i>↓</i><div><span>02 / AGENT WORKFLOW</span><strong>Check facts · apply rules · draft</strong></div><i>↓</i><div><span>03 / HUMAN REVIEW</span><strong>Approve a safe next step</strong></div></div></div></section>;
 }
 
 function PreviewArt({ sector, large = false }) {
@@ -143,6 +150,7 @@ function App() {
   if (demo === 'medical') return <MedicalJourney />;
   if (demo === 'food') return <FoodJourney />;
   if (demo === 'education') return <EducationJourney />;
+  if (demo === 'ai') return <AIJourney />;
   const openPreview = (id) => {
     if (id === 'decor') window.location.href = '?demo=decor';
     else if (id === 'medical') window.location.href = '?demo=medical';
@@ -150,7 +158,7 @@ function App() {
     else if (id === 'education') window.location.href = '?demo=education';
     else setPreview(id);
   };
-  return <><SiteHeader /><main><Hero /><Intro /><Services /><Concepts onSelect={openPreview} /><Process /><Why /><Faq /><Contact /></main><Footer /><PreviewModal id={preview} onClose={() => setPreview(null)} /></>;
+  return <><SiteHeader /><main><Hero /><Intro /><Services /><AIShowcase /><Concepts onSelect={openPreview} /><Process /><Why /><Faq /><Contact /></main><Footer /><PreviewModal id={preview} onClose={() => setPreview(null)} /></>;
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(<><App /><LeadWidget /></>);

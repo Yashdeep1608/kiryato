@@ -2,6 +2,12 @@
 
 Kriyato is a digital studio site for websites, enquiry flows, marketing work, and selected automation projects. The four sector previews are fictional concept demos; they are not client projects.
 
+## AI workflow demo
+
+Open the **AI solutions in action** section on Kriyato or visit `http://127.0.0.1:5173/?demo=ai`. This detailed concept shows how a business could use an existing OpenAI or Claude model inside a defined workflow. Select a predefined customer question about a website enquiry, bulk sweet order, or coaching course. The scripted automation then plays on its own, gradually revealing intake, classification, read-only business lookups, rule checks, a drafted reply, and a staff review handoff. A replay button restarts the selected example; no step-by-step clicks are needed.
+
+The model selector is an illustrative adapter choice. Every output is scripted sample content: no model API, API key, database, inbox, payment, message, order, or CRM task is connected. The demo explains what production integration would require without claiming that the workflow is live.
+
 ## Local development
 
 ```powershell
@@ -17,6 +23,8 @@ npm.cmd run preview
 ```
 
 The project uses React, Vite, and plain CSS. It is currently a local build; no deployment has been configured. The old custom-domain file was removed because that domain is no longer owned.
+
+Lead capture and visitor analytics are prepared for a future Firebase Spark project. See [FIREBASE_SETUP.md](FIREBASE_SETUP.md) for credentials, Firestore rules, event definitions, limits, and verification steps. Until the project is configured, the form is disabled and email, WhatsApp, and Instagram links remain available. This setup does not collect visitor IP addresses.
 
 ## Decor journey demo
 
