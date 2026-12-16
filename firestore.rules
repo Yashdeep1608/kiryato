@@ -1,6 +1,13 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'yashdeeps0509@gmail.com';
+    }
+
     function validLead() {
       let d = request.resource.data;
       return request.auth != null
@@ -8,6 +15,7 @@ service cloud.firestore {
         && d.keys().hasOnly([
           'name', 'email', 'phone', 'contactMethod', 'service', 'message',
           'sourceDemo', 'interests', 'utmSource', 'utmMedium', 'utmCampaign',
+          'utmContent', 'campaignId', 'status', 'adminNote', 'updatedAt',
           'agreed', 'authUid', 'schemaVersion', 'submittedAt'
         ])
         && d.keys().hasAll([
@@ -21,22 +29,84 @@ service cloud.firestore {
         && d.name is string && d.name.size() >= 2 && d.name.size() <= 100
         && d.email is string && d.email.size() <= 160
         && d.phone is string && d.phone.size() <= 20
-        && d.contactMethod in ['email', 'whatsapp']
+        && (d.contactMethod == 'email' || d.contactMethod == 'whatsapp')
         && ((d.contactMethod == 'email' && d.email.size() >= 5 && d.phone == '')
           || (d.contactMethod == 'whatsapp' && d.phone.size() >= 10 && d.email == ''))
-        && d.service in ['Website', 'AI solution', 'Automation', 'Marketing', 'Other']
+        && (d['service'] == 'Website' || d['service'] == 'AI solution' || d['service'] == 'Automation'
+          || d['service'] == 'Marketing' || d['service'] == 'Other')
         && d.message is string && d.message.size() >= 20 && d.message.size() <= 2000
-        && d.sourceDemo in ['home', 'decor', 'medical', 'food', 'education', 'ai']
+        && (d.sourceDemo == 'home' || d.sourceDemo == 'decor' || d.sourceDemo == 'medical'
+          || d.sourceDemo == 'food' || d.sourceDemo == 'education' || d.sourceDemo == 'ai')
         && d.interests is string && d.interests.size() <= 160
         && d.utmSource is string && d.utmSource.size() <= 80
         && d.utmMedium is string && d.utmMedium.size() <= 80
         && d.utmCampaign is string && d.utmCampaign.size() <= 80
+        && (!d.keys().hasAny(['utmContent']) || (d.utmContent is string && d.utmContent.size() <= 80))
+        && (!d.keys().hasAny(['campaignId']) || (d.campaignId is string && d.campaignId.size() <= 80))
+        && !d.keys().hasAny(['status', 'adminNote', 'updatedAt'])
         && d.submittedAt is timestamp;
+    }
+
+    function validEvent() {
+      let d = request.resource.data;
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && d.keys().hasOnly(['name', 'sessionId', 'demo', 'feature', 'action', 'channel', 'seconds', 'campaignId', 'utmSource', 'utmMedium', 'utmCampaign', 'utmContent', 'occurredAt', 'schemaVersion'])
+        && d.keys().hasAll(['name', 'sessionId', 'demo', 'feature', 'action', 'channel', 'seconds', 'campaignId', 'utmSource', 'utmMedium', 'utmCampaign', 'utmContent', 'occurredAt', 'schemaVersion'])
+        && (d.name == 'page_view' || d.name == 'demo_view' || d.name == 'feature_view' || d.name == 'demo_action' || d.name == 'contact_click' || d.name == 'lead_submit' || d.name == 'engagement_time')
+        && d.sessionId is string && d.sessionId.size() <= 80
+        && (d.demo == 'home' || d.demo == 'decor' || d.demo == 'medical' || d.demo == 'food' || d.demo == 'education' || d.demo == 'ai')
+        && d.feature is string && d.feature.size() <= 80
+        && d.action is string && d.action.size() <= 80
+        && d.channel is string && d.channel.size() <= 20
+        && d.seconds is number && d.seconds >= 0 && d.seconds <= 3600
+        && d.campaignId is string && d.campaignId.size() <= 80
+        && d.utmSource is string && d.utmSource.size() <= 80
+        && d.utmMedium is string && d.utmMedium.size() <= 80
+        && d.utmCampaign is string && d.utmCampaign.size() <= 80
+        && d.utmContent is string && d.utmContent.size() <= 80
+        && d.occurredAt == request.time && d.schemaVersion == '1';
+    }
+
+    function validCampaign() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['title', 'slug', 'platform', 'platformUrl', 'medium', 'creative', 'target', 'status', 'spend', 'impressions', 'platformClicks', 'notes', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['title', 'slug', 'platformUrl', 'medium', 'creative', 'target', 'status', 'spend', 'impressions', 'platformClicks', 'notes', 'createdAt', 'updatedAt'])
+        && d.title is string && d.title.size() >= 3 && d.title.size() <= 100
+        && d.slug is string && d.slug.size() >= 3 && d.slug.size() <= 60
+        && (d.platform == 'instagram' || d.platform == 'facebook' || d.platform == 'whatsapp' || d.platform == 'other')
+        && d.platformUrl is string && d.platformUrl.size() <= 400
+        && d.medium is string && d.medium.size() <= 40
+        && d.creative is string && d.creative.size() <= 80
+        && (d.target == 'home' || d.target == 'decor' || d.target == 'medical' || d.target == 'food' || d.target == 'education' || d.target == 'ai')
+        && (d.status == 'draft' || d.status == 'active' || d.status == 'paused' || d.status == 'complete')
+        && d.spend is number && d.spend >= 0 && d.spend <= 100000000
+        && d.impressions is number && d.impressions >= 0 && d.impressions <= 1000000000
+        && d.platformClicks is number && d.platformClicks >= 0 && d.platformClicks <= 1000000000
+        && d.notes is string && d.notes.size() <= 1000
+        && d.createdAt is timestamp && d.updatedAt is timestamp;
     }
 
     match /leads/{leadId} {
       allow create: if validLead();
-      allow get, list, update, delete: if false;
+      allow get, list: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt'])
+        && (request.resource.data.status == 'new' || request.resource.data.status == 'contacted' || request.resource.data.status == 'qualified' || request.resource.data.status == 'proposal' || request.resource.data.status == 'won' || request.resource.data.status == 'lost')
+        && request.resource.data.adminNote is string && request.resource.data.adminNote.size() <= 1000
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+    }
+
+    match /siteEvents/{eventId} {
+      allow create: if validEvent();
+      allow get, list: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    match /campaigns/{campaignId} {
+      allow get, list: if isAdmin();
+      allow create, update: if isAdmin() && validCampaign();
+      allow delete: if false;
     }
 
     match /{document=**} {

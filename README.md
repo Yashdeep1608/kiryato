@@ -2,11 +2,13 @@
 
 Kriyato is a digital studio site for websites, enquiry flows, marketing work, and selected automation projects. The four sector previews are fictional concept demos; they are not client projects.
 
+For business positioning, acquisition, content, sales and campaign decisions, start with the [marketing workspace](marketing/README.md). It is the handoff for the separate CMO/marketing chat and links to the living strategy and experiment files.
+
 ## AI workflow demo
 
-Open the **AI solutions in action** section on Kriyato or visit `http://127.0.0.1:5173/?demo=ai`. This detailed concept shows how a business could use an existing OpenAI or Claude model inside a defined workflow. Select a predefined customer question about a website enquiry, bulk sweet order, or coaching course. The scripted automation then plays on its own, gradually revealing intake, classification, read-only business lookups, rule checks, a drafted reply, and a staff review handoff. A replay button restarts the selected example; no step-by-step clicks are needed.
+Open the **AI solutions in action** section on Kriyato or visit `http://127.0.0.1:5173/?demo=ai`. AI Lab explains LLM, generative AI and agentic workflows in plain language. Its new content demo at `?demo=ai#ai-gen` shows a fictional brief turning into three timed draft previews for a post, reply and headline. The existing workflow demo at `?demo=ai#ai-workspace` takes a predefined question about a website enquiry, bulk sweet order or coaching course, then gradually reveals intake, classification, read-only lookups, rule checks, a reply draft and staff handoff. Both sections have direct links suitable for distinct campaign landing destinations. See [AI_CAMPAIGN_BRIEF.md](AI_CAMPAIGN_BRIEF.md) for draft messages and readiness requirements.
 
-The model selector is an illustrative adapter choice. Every output is scripted sample content: no model API, API key, database, inbox, payment, message, order, or CRM task is connected. The demo explains what production integration would require without claiming that the workflow is live.
+The model selector is an illustrative adapter choice. Every output in both demos is scripted sample content: no model API, API key, database, inbox, payment, message, order, or CRM task is connected. The page explains what production integration would require without claiming that either demo is live AI.
 
 ## Local development
 
@@ -22,9 +24,13 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-The project uses React, Vite, and plain CSS. It is currently a local build; no deployment has been configured. The old custom-domain file was removed because that domain is no longer owned.
+The project uses React, Vite, and plain CSS. The owner added `kriyato.in` in GoDaddy and Firebase Hosting, but public DNS still points to a GoDaddy lander and HTTPS does not yet serve Kriyato. Use the working `web.app` address until DNS and SSL are complete.
 
-Lead capture and visitor analytics are prepared for a future Firebase Spark project. See [FIREBASE_SETUP.md](FIREBASE_SETUP.md) for credentials, Firestore rules, event definitions, limits, and verification steps. Until the project is configured, the form is disabled and email, WhatsApp, and Instagram links remain available. This setup does not collect visitor IP addresses.
+The enquiry form is connected to Firebase project `kriyato-6b350`; Firestore rules and Anonymous Authentication are deployed. Consent-gated analytics has a measurement ID, but reporting still needs a live GA4 check. See [FIREBASE_SETUP.md](FIREBASE_SETUP.md) for the setup, verification results, limits, and remaining checks. This setup does not provide visitor IP-address reports.
+
+## Private campaign desk
+
+Open [Kriyato admin](https://kriyato-6b350.web.app/admin) and sign in with the authorised owner Google account. Create a campaign for a demo, select Instagram, Facebook or WhatsApp, attach an optional post/ad URL, then copy the tracked landing link. The dashboard shows consented visits and demo interest alongside submitted enquiries and their follow-up stages. Enter ad spend, impressions and platform clicks manually; a direct WhatsApp conversation is not a tracked website visit. The private Firestore rules prevent anonymous reads of campaigns, leads and activity.
 
 ## Decor journey demo
 

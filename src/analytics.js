@@ -55,6 +55,9 @@ export function trackEvent(name, params = {}) {
   startAnalytics();
   const safe = Object.fromEntries(Object.entries(params).filter(([key, value]) => allowedParams.has(key) && ['string', 'number', 'boolean'].includes(typeof value)).map(([key, value]) => [key, typeof value === 'string' ? value.slice(0, 100) : value]));
   window.gtag('event', name, safe);
+  if (['page_view', 'demo_view', 'feature_view', 'demo_action', 'contact_click', 'lead_submit', 'engagement_time'].includes(name)) {
+    import('./campaignTracker.js').then(({ recordSiteEvent }) => recordSiteEvent(name, safe, attribution())).catch(() => {});
+  }
   return true;
 }
 
@@ -72,7 +75,7 @@ export function rememberDemo(id) {
 export function attribution() {
   const params = new URLSearchParams(window.location.search);
   const clean = (value) => String(value || '').slice(0, 80).replace(/[^a-zA-Z0-9 _.-]/g, '');
-  const current = { utmSource: clean(params.get('utm_source')), utmMedium: clean(params.get('utm_medium')), utmCampaign: clean(params.get('utm_campaign')) };
+  const current = { utmSource: clean(params.get('utm_source')), utmMedium: clean(params.get('utm_medium')), utmCampaign: clean(params.get('utm_campaign')), utmContent: clean(params.get('utm_content')), campaignId: clean(params.get('campaign_id')) };
   if (Object.values(current).some(Boolean)) {
     try { window.sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(current)); } catch { /* Optional attribution. */ }
     return current;

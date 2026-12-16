@@ -1,6 +1,6 @@
 # Kriyato: service business foundation
 
-Working direction for Rajasthan and the wider Indian market, 1 December 2026. Prices and segments below are hypotheses to validate with real enquiries and projects.
+Working direction for Rajasthan and the wider Indian market, 1 December 2026. Prices and segments below are hypotheses to validate with real enquiries and projects. For current marketing decisions and results, use [marketing/README.md](marketing/README.md).
 
 ## Business model
 
@@ -56,7 +56,7 @@ For management clients, agree who supplies photos, who approves claims, who resp
 
 ## Website direction
 
-Build Kriyato as a living digital studio site: a specific promise, service paths, four interactive concept previews, a clear working process, honest answers to buyer questions and direct contact options. Use the existing Kriyato identity but redesign the presentation. Remove the former SaaS pricing, inactive portal links, unverified claims, placeholder details and the old domain references. Keep the new build local until reviewed; hosting can be chosen later.
+Kriyato's site is built and hosted with a specific promise, service paths, four interactive concept previews, a clear working process, honest buyer answers and direct contact options. Keep the former SaaS pricing, inactive portal links, unverified claims and placeholder details out of marketing. Confirm the chosen public domain, HTTPS and enquiry path before sending paid traffic.
 
 ## Growth stages
 
@@ -71,4 +71,4 @@ Build Kriyato as a living digital studio site: a specific promise, service paths
 - First outreach city and sector.
 - First published package and final price after initial conversations.
 - Which contact channel should be primary on a public launch.
-- Hosting and domain after site review.
+- Public domain and enquiry-path readiness for paid traffic.

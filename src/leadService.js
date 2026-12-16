@@ -25,6 +25,7 @@ export function validateLead(input) {
     sourceDemo: demoIds.includes(input.sourceDemo) ? input.sourceDemo : 'home',
     interests: clean(input.interests, 160),
     utmSource: shortTag(input.utmSource), utmMedium: shortTag(input.utmMedium), utmCampaign: shortTag(input.utmCampaign),
+    utmContent: shortTag(input.utmContent), campaignId: shortTag(input.campaignId),
     agreed: true,
   };
 }

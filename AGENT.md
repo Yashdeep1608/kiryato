@@ -1,6 +1,6 @@
 # Kriyato coding agent handoff
 
-Updated 2 December 2026. This file describes the local checkout as it stands now. Read the current code and `git status` before changing anything; work may be in progress and uncommitted.
+Updated 16 December 2026. This file describes the local checkout as it stands now. Read the current code and `git status` before changing anything; work may be in progress and uncommitted.
 
 ## Product and business intent
 
@@ -10,11 +10,14 @@ The four sector projects and AI Lab are **fictional capability demos**, not comp
 
 The owner wants this business to grow based on demand. Do not describe the public offer in terms of their job, weekly availability, or an arbitrary fixed budget.
 
+Marketing work belongs in [marketing/README.md](marketing/README.md) and its linked strategy, content, sales and experiment files. Use those as the handoff for a separate CMO-focused chat; record measured results only when real campaigns or conversations produce them.
+
 ## Runtime and entry points
 
-- React 19, Vite 6, plain CSS, and `lucide-react`; JavaScript/JSX with ES modules. `package.json` has no router, Firebase SDK, state library, or backend.
+- React 19, Vite 6, plain CSS, and `lucide-react`; JavaScript/JSX with ES modules. `firebase` is installed, but the lead form currently uses the existing REST implementation; there is no router, state library, or app backend.
 - `src/main.jsx` owns the homepage and selects a full-page demo from `?demo=decor|medical|food|education|ai`. `?demo=...` is the current route contract. `src/LeadWidget.jsx` is rendered next to `<App />`, so its enquiry control appears on every route.
-- `vite.config.js` uses `base: './'` for relative asset paths. This is a local build for now. No hosting, domain, or deployment has been chosen.
+- `admin.html` and `src/admin.jsx` provide the private campaign desk at `/admin`. It uses Google sign-in; Firestore rules restrict campaign, event and lead reads to the verified owner account. The owner email currently comes from the Firebase CLI account used for this project. Review it if ownership changes.
+- `vite.config.js` uses `base: './'` for relative asset paths. Firebase Hosting currently serves `dist` on the original `web.app` address. The owner added `kriyato.in`, but public DNS pointed to a GoDaddy lander and HTTPS failed on 16 December 2026; do not switch campaign links until the custom domain serves the Firebase site. `firebase.json` also defines Firestore rules and Anonymous Authentication.
 - Run `npm.cmd run dev` for local viewing and `npm.cmd run build` for a production build. In PowerShell, prefer `npm.cmd` if script execution blocks `npm.ps1`.
 - Existing focused model/validation tests can be run with `node --test src\foodModel.test.js src\educationModel.test.js src\aiWorkflowModel.test.js src\leadService.test.js`.
 
@@ -26,19 +29,22 @@ The owner wants this business to grow based on demand. Do not describe the publi
 | `?demo=medical` | `src/MedicalJourney.jsx`, `src/medical.css` | Fictional Hindi-first clinic; patient site, local rules-based visit guide, reception desk. No diagnosis, real AI, real appointment, or patient-data service. Keep human/clinician handoff and sample-data boundaries. |
 | `?demo=food` | `src/FoodJourney.jsx`, `src/foodModel.js`, `src/food.css` | Fictional misthan bhandar; menu and sample cart plus purchase, batch production, stock, sales, and seven-day figures. Shared demo state lives in browser `localStorage`; no real order or payment. Food sample cart analytics is in `FoodJourney.jsx`. |
 | `?demo=education` | `src/EducationJourney.jsx`, `src/educationModel.js`, `src/education.css` | Fictional coaching centre; courses, teacher-added YouTube playlists, free/paid material previews, paper schedule, marks, student performance. Paid content has no checkout or access control. Student data is fictional and browser-local. |
-| `?demo=ai` | `src/AIJourney.jsx`, `src/aiWorkflowModel.js`, `src/ai*.css` | AI Lab: select a predefined business question and watch the whole scripted workflow reveal itself automatically. The OpenAI/Claude selector is illustrative; no model API, external tool, inbox, CRM, or message is connected. Keep results labelled scripted. |
+| `?demo=ai` | `src/AIJourney.jsx`, `src/AIExplainers.jsx`, `src/aiWorkflowModel.js`, `src/ai*.css` | AI Lab: LLM basics, a scripted generative content draft demo at `#ai-gen`, and a scripted agent workflow at `#ai-workspace`. The latter plays automatically after a predefined question is selected. The OpenAI/Claude selector is illustrative; no model API, external tool, inbox, CRM, or message is connected. Keep results labelled scripted. |
 
 The homepage concept cards and service copy live in `src/main.jsx` with `src/style.css` and `src/ai-home.css`. The README contains fuller walkthroughs of each demo. New demo features should preserve the end-to-end example and show clearly when an action is simulated.
 
+`AI_CAMPAIGN_BRIEF.md` holds the two AI campaign concepts, deep links, draft messages and prerequisites. The Firebase Hosting links are public; the demos remain scripted concepts.
+
 ## Lead capture, contacts, and analytics
 
-- `src/LeadWidget.jsx` and `src/lead-widget.css`: global enquiry drawer, WhatsApp/email/Instagram links, optional Firebase form, analytics choice. Contact details were confirmed as working by the owner, though not actively used; verify them before public launch. The form is disabled until configured.
+- `src/LeadWidget.jsx` and `src/lead-widget.css`: global enquiry drawer, WhatsApp/email/Instagram links, live Firebase form, analytics choice. Contact details were confirmed as working by the owner, though not actively used; confirm they are monitored before ads send traffic.
 - `src/leadService.js`: validates a lead, performs anonymous Firebase Authentication via REST, then writes one Cloud Firestore `leads` document via REST with the ID token. It saves the source demo and UTM tags. Browser code cannot read lead documents under the supplied rules.
 - `src/firebaseConfig.js` reads `VITE_` values from `.env.local`; `.env.example` contains placeholders. Never place a service-account key or other private secret in client-side Vite variables. `.env.local` is ignored by Git.
-- `firestore.rules`: validates anonymous `leads` creates and denies public reads, updates, deletes, and other collections. The rules have **not** been deployed or tested against a live Firebase project.
+- `firestore.rules`: validates anonymous `leads` creates and denies public reads, updates, deletes, and other collections. Deployed and live-tested on 15 December 2026; `scripts/firebase-deployment-smoke.mjs` creates a labelled fictional test lead and checks read/invalid-write denials.
 - `src/analytics.js`: consent-gated GA4 loading and allowlisted events. It records page/demo/feature views, actions, contact clicks, visible engagement time, lead outcomes, and sample food cart events. Do not send names, contact details, message text, student/patient details, or other personal data as analytics event parameters. Feature tracking observes sections added after initial render.
+- `src/campaignTracker.js` stores a capped set of consented site events in `siteEvents` with session and campaign tags; it does not store raw IPs or form content. `src/adminModel.js` builds UTM links and campaign metrics. Admin campaign spend, impressions, and platform clicks are entered manually; no Meta API is connected. Direct WhatsApp ad visits cannot be measured as site visits.
 - `public/privacy.html` explains the intended data handling. Update it when collection or providers change.
-- [FIREBASE_SETUP.md](FIREBASE_SETUP.md) is the setup and verification checklist. No real Firebase project credentials are present. Live writes, Security Rules, Analytics reports, spam protection, and notification delivery remain unverified. This REST-only version does not provide App Check tokens; do not enable Firestore App Check enforcement without implementing them. Firestore does not automatically email new leads.
+- [FIREBASE_SETUP.md](FIREBASE_SETUP.md) records the deployed setup and remaining checks. Public web app identifiers are in ignored `.env.local`; no private service-account credentials are present. Live lead writes and rule denials passed; GA4 reports, spam protection, and notification delivery remain unverified. This REST-only version does not provide App Check tokens; do not enable Firestore App Check enforcement without implementing them. Firestore does not automatically email new leads.
 - Google Analytics does not provide a report of visits by raw IP address. Treat `intent_signal` and cart events as aggregate interest signals, not proof of an identified buyer or a real abandoned purchase. Only a voluntarily submitted enquiry is a contactable lead.
 
 ## How to work in this checkout
@@ -53,7 +59,7 @@ The homepage concept cards and service copy live in `src/main.jsx` with `src/sty
 
 ## Current next steps when the owner chooses them
 
-- Create the owner's Firebase Spark project and set `.env.local` from its web configuration; enable Anonymous Authentication, create Firestore, publish and test `firestore.rules`, then verify a fictional lead and consented GA4 events. Follow `FIREBASE_SETUP.md`.
-- Add abuse protection before broad public use of the form and decide how new-lead notifications will reach the owner.
-- Choose hosting and a new domain only after the site and contact process are reviewed. The project is intentionally local at present.
+- Verify consented GA4 events in Realtime or DebugView and decide how new-lead notifications will reach the owner.
+- Add abuse protection before broad paid traffic to the form. Anonymous auth and Firestore validation do not rate-limit determined bots.
+- Consider a custom domain when ready; Firebase Hosting already serves the public site.
 - Replace concept proof with real, permissioned project stories as actual work is delivered.

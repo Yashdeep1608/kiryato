@@ -1,0 +1,195 @@
+/* Short, self-running stories inside the fictional homepage concepts. */
+.preview-art-shape {
+  animation: preview-halo 8s ease-in-out infinite;
+}
+
+.preview-art.education .preview-art-shape { animation-delay: -2s; }
+.preview-art.decor .preview-art-shape { animation-delay: -4s; }
+.preview-art.food .preview-art-shape { animation-delay: -6s; }
+
+.preview-motion {
+  position: absolute;
+  z-index: 3;
+  top: 28px;
+  right: 0;
+  width: 42%;
+  max-width: 190px;
+  color: var(--deep);
+  pointer-events: none;
+}
+
+.preview-motion-cue {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-bottom: 10px;
+  font: 800 .52rem/1.2 Manrope, sans-serif;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+.preview-motion-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px #ffffff9c;
+  animation: preview-dot 2s ease-in-out infinite;
+}
+
+.preview-motion-card {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 47px;
+  padding: 7px 8px;
+  background: #fffffff0;
+  border: 1px solid #ffffff;
+  border-radius: 7px;
+  box-shadow: 0 8px 20px #253a3226;
+  opacity: 0;
+  text-align: left;
+}
+
+.preview-motion-card > span:last-child { min-width: 0; }
+.preview-motion-card b,
+.preview-motion-card small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preview-motion-card b { font: 800 .67rem/1.25 Manrope, sans-serif; }
+.preview-motion-card small { margin-top: 2px; font: 600 .52rem/1.2 Manrope, sans-serif; opacity: .68; }
+.preview-motion-icon,
+.preview-motion-check {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  flex: none;
+  border-radius: 5px;
+  background: var(--light);
+  color: var(--accent);
+}
+.preview-motion-check { color: #fff; background: var(--accent); }
+.preview-motion-action { animation: preview-action 8s ease-in-out infinite; }
+.preview-motion-outcome { margin: 7px 0 0 11px; animation: preview-outcome 8s ease-in-out infinite; }
+.preview-art.education .preview-motion-card,
+.preview-art.education .preview-motion-track span { animation-delay: -2s; }
+.preview-art.decor .preview-motion-card,
+.preview-art.decor .preview-motion-track span { animation-delay: -4s; }
+.preview-art.food .preview-motion-card,
+.preview-art.food .preview-motion-track span { animation-delay: -6s; }
+
+.preview-motion-track {
+  height: 3px;
+  margin: 10px 3px 0;
+  border-radius: 4px;
+  background: #ffffff8c;
+  overflow: hidden;
+}
+.preview-motion-track span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  background: var(--accent);
+  animation: preview-progress 8s linear infinite;
+}
+
+.ai-showcase-flow { position: relative; color: inherit; text-decoration: none; cursor: pointer; }
+.ai-showcase-flow:focus-visible { outline: 2px solid #f5a491; outline-offset: 10px; }
+.ai-showcase-flow .ai-flow-step {
+  position: relative;
+  border: 1px solid #ffffff33;
+  animation: ai-flow-active 9s ease-in-out infinite;
+}
+.ai-showcase-flow .ai-flow-step:nth-of-type(2) { animation-delay: -6s; }
+.ai-showcase-flow .ai-flow-step:nth-of-type(3) { animation-delay: -3s; }
+.ai-flow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 11px;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #e8e4f5;
+  color: #554785;
+  font: 800 .56rem/1 Manrope, sans-serif;
+  letter-spacing: .02em;
+}
+.ai-flow-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8d79b4;
+  animation: preview-dot 2s ease-in-out infinite;
+}
+.ai-showcase-flow i { animation: ai-flow-arrow 1.5s ease-in-out infinite; }
+.ai-showcase-flow i:nth-of-type(2) { animation-delay: .75s; }
+.ai-showcase-flow .ai-flow-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  color: #f5c5b9;
+  font: 800 .65rem/1.2 Manrope, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: color .2s, transform .2s;
+}
+.ai-showcase-flow:hover .ai-flow-open,
+.ai-showcase-flow:focus-visible .ai-flow-open { color: #fff; transform: translateX(4px); }
+
+@keyframes preview-halo {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.055); }
+}
+@keyframes preview-dot {
+  0%, 100% { opacity: .65; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes preview-action {
+  0%, 100% { opacity: 0; transform: translate(12px, 8px) scale(.94); }
+  8%, 68% { opacity: 1; transform: translate(0, 0) scale(1); }
+  82% { opacity: 0; transform: translate(-8px, -5px) scale(.97); }
+}
+@keyframes preview-outcome {
+  0%, 35%, 100% { opacity: 0; transform: translate(12px, 8px) scale(.94); }
+  46%, 84% { opacity: 1; transform: translate(0, 0) scale(1); }
+  96% { opacity: 0; transform: translate(-8px, -5px) scale(.97); }
+}
+@keyframes preview-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes ai-flow-active {
+  0%, 26% { transform: translateY(-4px) scale(1.025); border-color: #f5a491; box-shadow: 0 14px 26px #0e143799, 0 0 0 3px #f5a49133; }
+  33%, 96% { transform: translateY(0) scale(1); border-color: #ffffff33; box-shadow: 12px 11px 0 #8275bd66; }
+  100% { transform: translateY(-4px) scale(1.025); border-color: #f5a491; box-shadow: 0 14px 26px #0e143799, 0 0 0 3px #f5a49133; }
+}
+@keyframes ai-flow-arrow {
+  0%, 100% { opacity: .45; transform: translateY(-3px); }
+  50% { opacity: 1; transform: translateY(3px); }
+}
+
+@media (max-width: 480px) {
+  .preview-motion { width: 43%; top: 37px; }
+  .preview-motion-cue { font-size: .45rem; letter-spacing: .04em; }
+  .preview-motion-card { gap: 5px; padding: 6px; }
+  .preview-motion-card b { font-size: .59rem; }
+  .preview-motion-card small { font-size: .48rem; }
+  .preview-motion-icon,
+  .preview-motion-check { width: 23px; height: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-art-shape,
+  .preview-motion-dot,
+  .preview-motion-card,
+  .preview-motion-track span,
+  .ai-showcase-flow .ai-flow-step,
+  .ai-showcase-flow i,
+  .ai-flow-badge::before { animation: none !important; }
+  .preview-motion-card { opacity: 1; transform: none; }
+  .preview-motion-track span { transform: scaleX(1); }
+}
