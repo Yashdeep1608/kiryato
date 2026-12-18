@@ -30,9 +30,9 @@ const previewMoments = {
 };
 
 const services = [
-  { number: '01', icon: Globe2, title: 'Websites that work', text: 'Make a strong first impression. Give every visitor a next step.', tags: ['Business websites', 'Landing pages', 'Portfolio sites'] },
-  { number: '02', icon: Layers3, title: 'Better enquiry flows', text: 'Catch the enquiry. Keep the conversation moving.', tags: ['Lead capture', 'Automation', 'AI assistance'] },
-  { number: '03', icon: Megaphone, title: 'Marketing with a plan', text: 'Put one clear offer in front of the people it is for.', tags: ['Instagram & Facebook', 'Campaigns', 'Social pages'] },
+  { number: '01', icon: Globe2, title: 'High-converting websites', text: 'Fast, modern sites engineered to turn visitors into WhatsApp enquiries.', tags: ['Business websites', 'Landing pages', 'Next.js & React'] },
+  { number: '02', icon: Layers3, title: 'AI & WhatsApp enquiry flows', text: 'Capture leads 24/7, answer FAQs automatically, and qualify buyers before you call.', tags: ['Lead capture', 'WhatsApp automation', 'AI assistants'] },
+  { number: '03', icon: Code2, title: 'Custom portals & web apps', text: 'Tailored CRMs, inventory trackers, booking systems, and dashboards built for your team.', tags: ['Admin dashboards', 'CRM & inventory', 'API & DB integration'] },
 ];
 
 function Logo({ light = false }) {
@@ -56,35 +56,35 @@ function SiteHeader() {
 
 function Hero() {
   return <section id="top" className="hero"><div className="hero-glow" /><div className="container hero-grid">
-    <div className="hero-copy"><div className="eyebrow light"><span className="eyebrow-line" /> INDEPENDENT DIGITAL STUDIO · RAJASTHAN</div>
-      <h1>Your business has a story.<br /><em>Let's make it move.</em></h1>
-      <p>Get seen. Build trust. Turn interest into conversation.</p>
-      <div className="hero-actions"><a className="button button-primary" href="#concepts">Explore what we can build <ArrowUpRight size={18} /></a><a className="button button-ghost" href="#contact">Tell us your idea <ArrowRight size={18} /></a></div>
-      <div className="hero-note"><span className="mini-orbit"><Sparkles size={14} /></span><span>Your business. Your voice. A clearer way forward.</span></div>
+    <div className="hero-copy"><div className="eyebrow light"><span className="eyebrow-line" /> CUSTOM SOFTWARE & AI STUDIO · INDIA</div>
+      <h1>Stop running your business<br />on spreadsheets. <em>Automate it.</em></h1>
+      <p>Custom web portals, fast websites, and AI enquiry systems—built in days, not months.</p>
+      <div className="hero-actions"><a className="button button-primary" href="#concepts">See live workflows <ArrowUpRight size={18} /></a><a className="button button-ghost" href={whatsapp} target="_blank" rel="noreferrer">Chat on WhatsApp <ArrowRight size={18} /></a></div>
+      <div className="hero-note"><span className="mini-orbit"><Sparkles size={14} /></span><span>Built for speed. Engineered for real daily operations.</span></div>
     </div>
-    <div className="hero-visual" aria-label="Illustration of a website turning visits into enquiries">
+    <div className="hero-visual" aria-label="Illustration of a business system connecting enquiries and operations">
       <div className="visual-grid" />
       <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
       <div className="mock-browser"><div className="browser-top"><div className="browser-dots"><i /><i /><i /></div><span>yourbusiness.in</span><span className="browser-symbol">✳</span></div>
-        <div className="browser-content"><span className="browser-label">YOUR DIGITAL FRONT DOOR</span><div className="browser-headline">A better first<br /><i>impression.</i></div><div className="browser-text"><b /><b /><b /></div><div className="browser-button">Let's connect <ArrowUpRight size={12} /></div></div>
-        <div className="browser-card"><div className="browser-card-icon"><MessageCircle size={19} /></div><div><strong>New enquiry</strong><small>Let's talk about my project...</small></div><span className="pulse-dot" /></div>
+        <div className="browser-content"><span className="browser-label">LIVE SYSTEM PREVIEW</span><div className="browser-headline">Zero<br /><i>missed leads.</i></div><div className="browser-text"><b /><b /><b /></div><div className="browser-button">Let's connect <ArrowUpRight size={12} /></div></div>
+        <div className="browser-card"><div className="browser-card-icon"><MessageCircle size={19} /></div><div><strong>New order synced</strong><small>Stock & billing updated</small></div><span className="pulse-dot" /></div>
       </div>
-      <div className="floating-tile tile-top"><MousePointer2 size={16} /> From visit to conversation</div>
-      <div className="floating-tile tile-bottom"><span className="tile-spark">✦</span> Made for real businesses</div>
+      <div className="floating-tile tile-top"><MousePointer2 size={16} /> Enquiry to WhatsApp in 5 sec</div>
+      <div className="floating-tile tile-bottom"><span className="tile-spark">✦</span> Web Apps · Portals · AI</div>
     </div>
   </div><div className="hero-bottom container"><span>STRATEGY</span><i /><span>DESIGN</span><i /><span>BUILD</span><i /><span>GROWTH</span><div className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div></div></section>;
 }
 
 function Intro() {
-  return <section className="intro section-pad"><div className="container intro-grid"><div><span className="eyebrow"><span className="eyebrow-line" /> WHAT KRIYATO IS</span><h2>Make the first click <span>count.</span></h2></div><div className="intro-right"><p>A sharper website. An easier enquiry. A campaign with a purpose. Start where it matters most.</p><div className="intro-small"><span className="asterisk">✳</span><span>Clear thinking. Good craft. Real momentum.</span></div></div></div></section>;
+  return <section className="intro section-pad"><div className="container intro-grid"><div><span className="eyebrow"><span className="eyebrow-line" /> WHAT KRIYATO IS</span><h2>Software that pays <span>for itself.</span></h2></div><div className="intro-right"><p>Replace manual follow-ups, slow websites, and scattered Excel sheets with one clean system.</p><div className="intro-small"><span className="asterisk">✳</span><span>Fast delivery. Clean architecture. Direct developer access.</span></div></div></div></section>;
 }
 
 function Services() {
-  return <section id="services" className="services section-pad"><div className="container"><div className="section-heading"><div><span className="eyebrow"><span className="eyebrow-line" /> WHAT WE CAN DO</span><h2>Your next move,<br /><span>made tangible.</span></h2></div><p>Pick your starting point.</p></div><div className="service-grid">{services.map((service) => <article className="service-card" key={service.number}><div className="service-top"><span>{service.number} / 03</span><service.icon size={28} strokeWidth={1.5} /></div><div><h3>{service.title}</h3><p>{service.text}</p><div className="service-tags">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div></article>)}</div><div className="service-foot"><div><Sparkles size={19} /><strong>Have a different challenge?</strong><span>Let's find the right move.</span></div><a href={enquiry}>Start a conversation <ArrowUpRight size={17} /></a></div></div></section>;
+  return <section id="services" className="services section-pad"><div className="container"><div className="section-heading"><div><span className="eyebrow"><span className="eyebrow-line" /> WHAT WE CAN DO</span><h2>Built around how you<br /><span>actually work.</span></h2></div><p>From rapid MVPs to full internal operations portals.</p></div><div className="service-grid">{services.map((service) => <article className="service-card" key={service.number}><div className="service-top"><span>{service.number} / 03</span><service.icon size={28} strokeWidth={1.5} /></div><div><h3>{service.title}</h3><p>{service.text}</p><div className="service-tags">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div></article>)}</div><div className="service-foot"><div><Sparkles size={19} /><strong>Need a custom portal,</strong><span>SaaS MVP, or database fix?</span></div><a href={enquiry}>Start a conversation <ArrowUpRight size={17} /></a></div></div></section>;
 }
 
 function AIShowcase() {
-  return <section className="ai-showcase"><div className="container ai-showcase-grid"><div><span className="eyebrow light"><span className="eyebrow-line" /> AI SOLUTIONS IN ACTION</span><h2>AI with a job<br /><em>to do.</em></h2><p>Draft the content. Check the facts. Prepare the next move.</p><div className="ai-showcase-actions"><a className="button button-primary" href="?demo=ai#ai-gen">Try the content demo</a><a className="button button-ghost" href="?demo=ai#ai-workspace">Watch the agent demo</a></div><small>Scripted concepts · no live model</small></div><a className="ai-showcase-flow" href="?demo=ai#ai-workspace" aria-label="Open the AI agent workflow demo"><div className="ai-flow-step"><span>01 / REQUEST</span><strong>“Is there a weekend Class 10 batch?”</strong><b className="ai-flow-badge">Question received</b></div><i aria-hidden="true">↓</i><div className="ai-flow-step"><span>02 / AGENT WORKFLOW</span><strong>Check facts · apply rules · draft</strong><b className="ai-flow-badge">Answer prepared</b></div><i aria-hidden="true">↓</i><div className="ai-flow-step"><span>03 / HUMAN REVIEW</span><strong>Approve a safe next step</strong><b className="ai-flow-badge">Ready to review</b></div><span className="ai-flow-open">Explore the workflow <ArrowUpRight size={14} /></span></a></div></section>;
+  return <section className="ai-showcase"><div className="container ai-showcase-grid"><div><span className="eyebrow light"><span className="eyebrow-line" /> AI SOLUTIONS IN ACTION</span><h2>AI with a job<br /><em>to do.</em></h2><p>Draft replies. Check the facts. Prepare the next move.</p><div className="ai-showcase-actions"><a className="button button-primary" href="?demo=ai#ai-gen">Try the content demo</a><a className="button button-ghost" href="?demo=ai#ai-workspace">Watch the agent demo</a></div><small>Scripted concepts · no live model</small></div><a className="ai-showcase-flow" href="?demo=ai#ai-workspace" aria-label="Open the AI agent workflow demo"><div className="ai-flow-step"><span>01 / REQUEST</span><strong>“Is there a weekend Class 10 batch?”</strong><b className="ai-flow-badge">Question received</b></div><i aria-hidden="true">↓</i><div className="ai-flow-step"><span>02 / AGENT WORKFLOW</span><strong>Check facts · apply rules · draft</strong><b className="ai-flow-badge">Answer prepared</b></div><i aria-hidden="true">↓</i><div className="ai-flow-step"><span>03 / HUMAN REVIEW</span><strong>Approve a safe next step</strong><b className="ai-flow-badge">Ready to review</b></div><span className="ai-flow-open">Explore the workflow <ArrowUpRight size={14} /></span></a></div></section>;
 }
 
 function PreviewArt({ sector, large = false }) {
@@ -107,25 +107,25 @@ function Process() {
 }
 
 function Why() {
-  return <section className="why section-pad"><div className="container why-grid"><div className="why-card"><div className="why-card-top"><span>THE KRIYATO APPROACH</span><span>✳</span></div><div className="why-graphic"><div className="graphic-ring ring-a" /><div className="graphic-ring ring-b" /><div className="graphic-core">K<span>.</span></div><span className="graphic-label label-one">Clarity</span><span className="graphic-label label-two">Craft</span><span className="graphic-label label-three">Momentum</span></div><div className="why-card-bottom">Built to look good and do good work.</div></div><div className="why-copy"><span className="eyebrow"><span className="eyebrow-line" /> WHY WORK WITH US</span><h2>Digital that earns <span>its place.</span></h2><p>Direct conversations. Focused decisions. Work shaped around your customers.</p><ul><li><Check size={18} /> Every page has a job</li><li><Check size={18} /> Talk directly. Decide clearly.</li><li><Check size={18} /> Built to grow with your business</li></ul></div></div></section>;
+  return <section className="why section-pad"><div className="container why-grid"><div className="why-card"><div className="why-card-top"><span>THE KRIYATO APPROACH</span><span>✳</span></div><div className="why-graphic"><div className="graphic-ring ring-a" /><div className="graphic-ring ring-b" /><div className="graphic-core">K<span>.</span></div><span className="graphic-label label-one">Clarity</span><span className="graphic-label label-two">Craft</span><span className="graphic-label label-three">Momentum</span></div><div className="why-card-bottom">Built to look good and do good work.</div></div><div className="why-copy"><span className="eyebrow"><span className="eyebrow-line" /> WHY WORK WITH US</span><h2>Enterprise tech, <span>startup speed.</span></h2><p>No agency layers or slow timelines. You work directly with the engineer building your system.</p><ul><li><Check size={18} /> Working prototype in 48 hours</li><li><Check size={18} /> Direct WhatsApp access—no middlemen</li><li><Check size={18} /> Scalable stack (.NET, Python, Laravel, React)</li></ul></div></div></section>;
 }
 
 function Faq() {
   const items = [
     ['Do I need to know exactly what I want?', 'No. Tell us about your business, customers, and current challenge. We can help shape a focused first project.'],
-    ['Can you help after the website is live?', 'Yes. We can discuss ongoing updates, enquiry workflows, social content, or campaign management as separately scoped work.'],
+    ['Can you help after the website is live?', 'Yes. We can discuss ongoing updates, internal portals, integrations, and automation as separately scoped work.'],
     ['Are the businesses in your previews real clients?', 'No. The previews are fictional concept demos created by Kriyato to show possible design and customer journeys.'],
-    ['Can you run Instagram or Facebook ads for us?', 'We can plan and manage a defined campaign. Your business owns its ad account and pays the media budget directly. Results depend on the offer, audience, budget, and follow-up.'],
+    ['How fast can you launch a website or custom portal?', 'Most business websites and lead funnels go live in 3–5 days. Custom dashboards, booking systems, and internal portals typically launch within 1–2 weeks, starting with a working preview in 48 hours.'],
   ];
   return <section className="faq section-pad"><div className="container faq-grid"><div><span className="eyebrow"><span className="eyebrow-line" /> COMMON QUESTIONS</span><h2>Let's make things <span>clear.</span></h2><p>Ask us anything before we build.</p></div><div className="faq-list">{items.map(([q, a]) => <details key={q}><summary>{q}<ChevronDown size={20} /></summary><p>{a}</p></details>)}</div></div></section>;
 }
 
 function Contact() {
-  return <section id="contact" className="contact section-pad"><div className="container contact-panel"><div className="contact-orb" /><div className="contact-copy"><span className="eyebrow light"><span className="eyebrow-line" /> LET'S BUILD SOMETHING USEFUL</span><h2>Bring the idea.<br /><em>We’ll find the next move.</em></h2><p>A website, a campaign, an enquiry flow, or an AI idea. Start with a conversation.</p><div className="contact-actions"><a className="button button-primary" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Chat on WhatsApp <ArrowUpRight size={18} /></a><a className="button button-outline" href={enquiry}><Mail size={18} /> Send an email</a></div></div><div className="contact-aside"><span>START WITH A CONVERSATION</span><div className="contact-symbol">✳</div><p>Websites<br />Digital campaigns<br />Enquiry systems<br />AI & automation</p></div></div></section>;
+  return <section id="contact" className="contact section-pad"><div className="container contact-panel"><div className="contact-orb" /><div className="contact-copy"><span className="eyebrow light"><span className="eyebrow-line" /> LET'S BUILD SOMETHING USEFUL</span><h2>Tell us what’s slowing you down.<br /><em>We’ll build the fix.</em></h2><p>Get a free workflow plan and ballpark quote on WhatsApp within hours.</p><div className="contact-actions"><a className="button button-primary" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Chat on WhatsApp <ArrowUpRight size={18} /></a><a className="button button-outline" href={enquiry}><Mail size={18} /> Send an email</a></div></div><div className="contact-aside"><span>START WITH A CONVERSATION</span><div className="contact-symbol">✳</div><p>Websites<br />Business portals<br />Enquiry systems<br />AI & automation</p></div></div></section>;
 }
 
 function Footer() {
-  return <footer className="footer"><div className="container"><div className="footer-main"><div><Logo light /><p>Digital work with a job to do.</p></div><div className="footer-links"><div><strong>Explore</strong><a href="#services">What we do</a><a href="#concepts">Concept previews</a><a href="#process">Our approach</a></div><div><strong>Connect</strong><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><a href={`mailto:${email}`}>Email</a><a href="https://instagram.com/kriyato.it.solutions" target="_blank" rel="noreferrer">Instagram</a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Kriyato. Built with intention.</span><span>Rajasthan, India · Working everywhere</span></div></div></footer>;
+  return <footer className="footer"><div className="container"><div className="footer-main"><div><Logo light /><p>Digital work with a job to do.</p></div><div className="footer-links"><div><strong>Explore</strong><a href="#services">What we do</a><a href="#concepts">Concept previews</a><a href="#process">Our approach</a></div><div><strong>Connect</strong><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><a href={`mailto:${email}`}>Email</a><a href="https://instagram.com/kriyato.it.solutions" target="_blank" rel="noreferrer">Instagram</a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Kriyato. Built with intention.</span><span>India · Building for businesses worldwide</span></div></div></footer>;
 }
 
 const demoContent = {

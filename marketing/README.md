@@ -12,6 +12,8 @@ Updated 16 December 2026. Start here in a new marketing chat. These files are th
 
 Existing source material: [business foundation](../BUSINESS_FOUNDATION.md), [eight-ad plan](ads/MONTH-ONE-PLAN.md), and [AI campaign brief](../AI_CAMPAIGN_BRIEF.md). The ad plan contains creative drafts, not evidence of performance. Its old domain and launch-status notes should be verified before publishing anything.
 
+The current six-category campaign draft is [B2B_SIX_AD_PLAN.md](ads/B2B_SIX_AD_PLAN.md). It reflects the later decision to test established companies, AI integration, startups and small businesses, plus two cross-category problems. The earlier eight-ad plan remains historical creative source material.
+
 ## Working rule for the next chat
 
 Act as Kriyato's practical CMO and commercial partner. Help decide **who to sell to, what to offer, what message to test, how to acquire conversations, how to close projects, and what the numbers mean**. Recommend a small number of clear experiments and record what happened. Challenge weak positioning or misleading metrics. Do not default to website implementation work unless a marketing decision requires a site change.

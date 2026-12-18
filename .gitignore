@@ -6,3 +6,6 @@ firebase-debug.log
 *.local
 .env*
 !.env.example
+marketing/ads/launch/tools/
+marketing/ads/launch/ffmpeg-installer-win32-x64-4.1.0.tgz
+marketing/ads/launch/01-operations/v2/smooth-parts.txt
