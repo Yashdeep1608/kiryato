@@ -1,0 +1,90 @@
+.faq .faq-grid {
+  align-items: start;
+  gap: clamp(45px, 8vw, 145px);
+}
+
+.faq-intro {
+  position: sticky;
+  top: 105px;
+}
+
+.faq-intro > p {
+  margin-top: 22px;
+}
+
+.faq-contact {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: fit-content;
+  margin-top: 36px;
+  padding: 14px 16px;
+  border: 1px solid #bcd8d1;
+  border-radius: 10px;
+  background: #f6fbf9;
+  color: #087c73;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+
+.faq-contact:hover {
+  border-color: #55b5a8;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px #1d6c5f12;
+}
+
+.faq-contact > svg:first-child {
+  flex: none;
+}
+
+.faq-contact > span {
+  display: grid;
+  gap: 3px;
+}
+
+.faq-contact strong {
+  color: #143239;
+  font-size: .82rem;
+}
+
+.faq-contact small {
+  font-size: .75rem;
+}
+
+.faq-contact > svg:last-child {
+  margin-left: 8px;
+}
+
+.faq .faq-list details {
+  padding: 22px 16px;
+  transition: background .2s ease;
+}
+
+.faq .faq-list details[open] {
+  background: #f6fbf9;
+}
+
+.faq .faq-list summary {
+  line-height: 1.45;
+}
+
+.faq .faq-list summary svg {
+  transition: transform .2s ease;
+}
+
+.faq .faq-list details p {
+  margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+  .faq-intro {
+    position: static;
+  }
+
+  .faq-contact {
+    margin-top: 23px;
+  }
+
+  .faq .faq-list details {
+    padding: 19px 7px;
+  }
+}

@@ -1,0 +1,71 @@
+.lead-contact-options a {
+  min-height: 48px;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+
+.lead-contact-options a:hover {
+  border-color: #71c5b8;
+  background: #f2faf7;
+  transform: translateY(-2px);
+}
+
+.lead-contact-options a:focus-visible,
+.lead-contact-email button:focus-visible {
+  outline: 2px solid #0b8179;
+  outline-offset: 2px;
+}
+
+.lead-contact-email {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #f2f8f6;
+  color: #507071;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.lead-contact-email strong {
+  color: #173e43;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.lead-contact-email button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 1px solid #b6d8d0;
+  border-radius: 5px;
+  background: #fff;
+  color: #087a72;
+  font: 800 10px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.lead-contact-email button:hover {
+  border-color: #75c5b7;
+}
+
+@media (max-width: 600px) {
+  .lead-contact-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lead-contact-options a:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .lead-contact-email {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

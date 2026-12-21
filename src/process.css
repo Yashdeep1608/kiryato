@@ -1,0 +1,223 @@
+.process .process-grid {
+  align-items: center;
+  gap: clamp(45px, 8vw, 150px);
+}
+
+.process .process-intro > p {
+  max-width: 480px;
+}
+
+.process-stage {
+  width: min(100%, 490px);
+  margin-top: 30px;
+  padding: 20px 22px 22px;
+  border: 1px solid #377178;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #11444a, #0b3039 72%);
+  box-shadow: 0 20px 48px #00192035;
+  animation: process-appear .5s ease both;
+}
+
+.process-stage-top,
+.process-stage-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.process-stage-top {
+  color: #9ee9db;
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.process-stage-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.process-stage-live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #98edda;
+  box-shadow: 0 0 12px #98edda;
+  animation: process-pulse 1.8s ease-in-out infinite;
+}
+
+.process-stage-main {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  min-height: 109px;
+}
+
+.process-stage-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 59px;
+  height: 59px;
+  border: 1px solid #80e0d288;
+  border-radius: 14px;
+  background: #72dccc1d;
+  color: #a0efdc;
+}
+
+.process-stage-main strong {
+  max-width: 310px;
+  font-size: clamp(1rem, 1.4vw, 1.22rem);
+  line-height: 1.35;
+  letter-spacing: -.03em;
+}
+
+.process-stage-flow {
+  padding-top: 16px;
+  border-top: 1px solid #5a8e904d;
+  color: #c1e0dd;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.process-stage-flow > span:first-child,
+.process-stage-flow > span:last-child {
+  max-width: 38%;
+}
+
+.process-stage-flow > span:last-child {
+  color: #9cecd9;
+  text-align: right;
+}
+
+.process-stage-track {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  min-width: 30px;
+  background: #568786;
+}
+
+.process-stage-track::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid #a2efdc;
+  border-right: 1px solid #a2efdc;
+  transform: rotate(45deg);
+}
+
+.process-stage-track i {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a2efdc;
+  box-shadow: 0 0 12px #a2efdc;
+  animation: process-travel 2.8s ease-in-out infinite;
+}
+
+.process .light-link {
+  margin-top: 24px;
+}
+
+.process .steps {
+  width: 100%;
+}
+
+.process .step {
+  width: 100%;
+  grid-template-columns: 52px minmax(0, 1fr) 14px;
+  text-align: left;
+  color: white;
+  background: transparent;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  cursor: pointer;
+  font: inherit;
+  transition: background .3s ease, padding .3s ease;
+}
+
+.process .step:hover,
+.process .step-active {
+  background: linear-gradient(90deg, #68d9c511, transparent 75%);
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.process .step:focus-visible {
+  outline: 2px solid #96e6d7;
+  outline-offset: -2px;
+}
+
+.process .step-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.process .step-copy strong {
+  font-size: 1.13rem;
+  letter-spacing: -.03em;
+}
+
+.process .step-copy > span {
+  color: #a9c2c4;
+  font-size: .87rem;
+  line-height: 1.65;
+}
+
+.process .step-active .step-copy > span {
+  color: #d2e8e5;
+}
+
+.process .step-active .step-dot {
+  background: #9debd9;
+  box-shadow: 0 0 0 5px #9debd925, 0 0 18px #9debd988;
+}
+
+@keyframes process-appear {
+  from { opacity: .4; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes process-travel {
+  from { left: 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  to { left: calc(100% - 7px); opacity: 0; }
+}
+
+@keyframes process-pulse {
+  50% { opacity: .4; box-shadow: 0 0 3px #98edda; }
+}
+
+@media (max-width: 760px) {
+  .process .process-grid {
+    gap: 34px;
+  }
+
+  .process-stage {
+    margin-top: 24px;
+  }
+
+  .process .step {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-stage,
+  .process-stage-live i,
+  .process-stage-track i {
+    animation: none;
+  }
+}

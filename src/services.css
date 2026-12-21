@@ -1,0 +1,55 @@
+.services .section-heading {
+  margin-bottom: 34px;
+}
+
+.services .service-grid {
+  gap: 14px;
+}
+
+.services .service-card {
+  min-height: 0;
+  padding: 23px;
+  justify-content: flex-start;
+  gap: 28px;
+}
+
+.services .service-top {
+  align-items: center;
+}
+
+.services .service-content h3 {
+  margin: 0 0 8px;
+  font-size: 1.32rem;
+  line-height: 1.25;
+}
+
+.services .service-content p {
+  min-height: 0;
+  margin: 0;
+  font-size: .91rem;
+  line-height: 1.58;
+}
+
+.services .service-tags {
+  margin-top: 17px;
+}
+
+.services .service-tags span {
+  padding: 6px 8px;
+}
+
+@media (max-width: 1000px) {
+  .services .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .services .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services .service-card {
+    gap: 18px;
+  }
+}

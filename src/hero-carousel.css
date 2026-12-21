@@ -1,0 +1,78 @@
+.hero { --hero-accent: #83e6d4; --hero-glow: #138c86; }
+.hero-leads { --hero-accent: #8de8c8; --hero-glow: #179876; }
+.hero-operations { --hero-accent: #f1cf94; --hero-glow: #9a7650; }
+.hero-ai { --hero-accent: #a8d6ff; --hero-glow: #3c6eac; }
+.hero-commerce { --hero-accent: #ffc6a4; --hero-glow: #bb7054; }
+.hero-marketing { --hero-accent: #d8baff; --hero-glow: #7955a4; }
+
+.hero-glow { background: var(--hero-glow); transition: background 1s ease; }
+.hero-grid { min-height: 700px; }
+.hero h1 { font-size: clamp(3rem, 4.6vw, 4.9rem); }
+.hero h1 em { color: var(--hero-accent); transition: color .6s ease; }
+.hero-copy-stage { display: grid; align-items: center; min-height: 470px; }
+.hero-copy-panel { grid-area: 1 / 1; }
+.hero-story { animation: none; }
+.hero-story-label {
+  display: inline-block;
+  margin-top: 23px;
+  color: var(--hero-accent);
+  font: 800 .72rem Manrope, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.hero-story h1 { margin-top: 12px; }
+.hero-story p { color: #c2d4d7; line-height: 1.75; font-size: 1.1rem; max-width: 560px; min-height: 3.5em; }
+.hero-actions { margin-top: 28px; }
+.hero-arrow { position: absolute; z-index: 5; top: 52%; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 1px solid #9ac6c264; border-radius: 50%; background: #103841a8; color: #d6f6ed; transform: translateY(-50%); transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.hero-arrow:hover { background: #18646a; border-color: #90e4d3; transform: translateY(-50%) scale(1.08); }
+.hero-arrow:focus-visible { outline: 3px solid #edb76d; outline-offset: 4px; }
+.hero-arrow-prev { left: max(14px, calc((100vw - 1320px) / 2)); }
+.hero-arrow-next { right: max(14px, calc((100vw - 1320px) / 2)); }
+.hero-display { position: relative; grid-area: 1 / 1; width: 100%; height: 100%; display: grid; place-items: center; animation: none; }
+.hero-panel-enter { animation: hero-crossfade-in 1s ease both; }
+.hero-panel-exit { animation: hero-crossfade-out 1s ease both; pointer-events: none; }
+.hero-display .browser-content { background: radial-gradient(circle at 95% 90%, color-mix(in srgb, var(--hero-accent) 65%, #d9eee9) 0, #ddf2eb 45%, #f5fbf8 80%); }
+.hero-display .browser-headline { font-size: clamp(1.8rem, 2.5vw, 2.35rem); max-width: 360px; }
+.hero-display .browser-headline i { color: color-mix(in srgb, var(--hero-accent) 65%, #007a76); }
+.hero-display .browser-card-icon { color: #096a64; background: color-mix(in srgb, var(--hero-accent) 26%, white); }
+.hero-display .tile-spark { color: var(--hero-accent); }
+.hero-bottom { gap: 22px; }
+
+@keyframes hero-crossfade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-crossfade-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-10px); } }
+
+@media (min-width: 761px) and (max-width: 1320px) {
+  .hero-grid { width: calc(100% - 110px); }
+}
+
+@media (max-width: 1000px) {
+  .hero h1 { font-size: clamp(2.9rem, 5vw, 4rem); }
+  .hero-display .browser-headline { font-size: 1.95rem; }
+  .hero-display .floating-tile { max-width: 220px; }
+}
+
+@media (max-width: 760px) {
+  .hero-grid { min-height: 0; }
+  .hero-copy-stage { min-height: 370px; }
+  .hero-story-label { margin-top: 19px; }
+  .hero-story h1 { font-size: clamp(2.8rem, 9vw, 4rem); }
+  .hero-story p { min-height: 0; font-size: 1rem; }
+  .hero-visual { height: 390px; }
+  .hero-display .browser-headline { font-size: clamp(1.75rem, 5vw, 2rem); }
+  .hero-bottom { flex-wrap: wrap; }
+  .hero-arrow { top: auto; bottom: 150px; transform: none; width: 32px; height: 32px; }
+  .hero-arrow:hover { transform: scale(1.08); }
+  .hero-arrow-prev { left: 9px; }
+  .hero-arrow-next { right: 9px; }
+}
+
+@media (max-width: 430px) {
+  .hero-story h1 { font-size: 2.65rem; }
+  .hero-visual { height: 330px; }
+  .hero-display .browser-content { padding: 21px; }
+  .hero-display .browser-headline { font-size: 1.58rem; margin-top: 13px; }
+  .hero-display .browser-text { margin-top: 12px; }
+  .hero-display .browser-button { margin-top: 14px; }
+  .hero-display .floating-tile { max-width: 155px; padding: 7px; font-size: .54rem; }
+  .hero-arrow { bottom: 135px; }
+}

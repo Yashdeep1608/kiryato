@@ -1,0 +1,103 @@
+.contact .contact-panel {
+  grid-template-columns: minmax(0, 1fr) minmax(285px, 340px);
+  gap: clamp(34px, 5vw, 78px);
+}
+
+.contact .contact-copy > p {
+  max-width: 610px;
+}
+
+.contact .contact-aside {
+  display: flex;
+  align-self: center;
+  gap: 0;
+}
+
+.contact-email {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.contact-email a {
+  min-width: 0;
+  color: #fff;
+  font-size: .91rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: #80cfc3;
+  text-underline-offset: 5px;
+}
+
+.contact-email a:hover {
+  color: #91ead7;
+}
+
+.contact-email button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #79b9b2;
+  border-radius: 8px;
+  background: #ffffff12;
+  color: #9debdc;
+  cursor: pointer;
+}
+
+.contact-email button:hover {
+  background: #ffffff25;
+}
+
+.contact-email button:focus-visible {
+  outline: 2px solid #a7eedc;
+  outline-offset: 3px;
+}
+
+.contact-copy-status {
+  display: block;
+  min-height: 32px;
+  margin-top: 8px;
+  color: #b8d6d4;
+  font-size: .72rem;
+  line-height: 1.5;
+}
+
+.contact-aside-divider {
+  width: 100%;
+  height: 1px;
+  margin: 24px 0;
+  background: #5f99964d;
+}
+
+.contact .contact-aside p {
+  margin: 15px 0 0;
+  line-height: 1.65;
+}
+
+@media (max-width: 1000px) {
+  .contact .contact-panel {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .contact .contact-aside {
+    border-left: 0;
+    border-top: 1px solid #4b8183;
+    padding: 26px 0 0;
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 760px) {
+  .contact .contact-aside {
+    display: flex;
+  }
+
+  .contact h2 {
+    font-size: clamp(2.4rem, 9vw, 3.5rem);
+  }
+}

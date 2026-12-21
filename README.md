@@ -1,6 +1,6 @@
 # Kriyato
 
-Kriyato is a digital studio site for websites, enquiry flows, marketing work, and selected automation projects. The four sector previews are fictional concept demos; they are not client projects.
+Kriyato is a digital studio site for websites, enquiry flows, marketing work, and selected automation projects. Its six sector previews are interactive concepts shaped around sample business workflows, not completed client projects.
 
 For business positioning, acquisition, content, sales and campaign decisions, start with the [marketing workspace](marketing/README.md). It is the handoff for the separate CMO/marketing chat and links to the living strategy and experiment files.
 
@@ -40,9 +40,9 @@ All demo data stays in this browser's local storage. The campaign is not live, t
 
 ## Medical journey demo
 
-Open **Explore concepts → Medical & wellness** or visit `http://127.0.0.1:5173/?demo=medical`. The Hindi-first fictional clinic concept has a patient site, a visit guide, and a reception desk. The language and larger-text controls are part of the preview. A demo visit request appears in the reception desk, where staff can update its status and prepare an administrative reply.
+Open **Explore concepts → Medical & wellness** or visit `http://127.0.0.1:5173/?demo=medical`. The English-only fictional clinic concept has a patient site, a scripted Medical AI guide, and a reception desk. The patient site shows department, doctor-profile and contact placeholders plus a sample visit timeline with follow-up status. A demo visit request appears in the reception desk, where staff can filter by department, assign a placeholder specialist, update status and prepare an administrative reply.
 
-The visit guide is a local, rules-based preview of a possible AI-assisted feature. It answers only clinic-process and visit-preparation questions, redirects health questions to a clinician, and sends no text to an AI service. Do not enter real patient information. Demo requests use browser local storage and are not real appointments. The generic illustrations were reused from the local `shiv-kripa-clinic-demo` reference; its doctor portraits and real clinic contact details were not reused.
+Medical AI is a local, scripted preview with ten predefined clinic-process and visit-preparation answers. It redirects personal health questions to a clinician and sends no text to an AI service. Do not enter real patient information. Demo requests use browser local storage and are not real appointments. The generic illustrations were reused from the local `shiv-kripa-clinic-demo` reference; its doctor portraits and real clinic contact details were not reused.
 
 The general visit-preparation checklist follows [NHS guidance on preparing questions and medicine lists](https://www.nhs.uk/nhs-services/gps/what-to-ask-your-doctor/). The guide's limited scope and human handoff are intentional; [WHO guidance on AI for health](https://www.who.int/news/item/18-01-2024-who-releases-ai-ethics-and-governance-guidance-for-large-multi-modal-models) emphasizes oversight and privacy. Any real clinic version would need practitioner-approved copy and an appropriate data-handling design.
 
@@ -57,6 +57,14 @@ Prices, recipes, stock, suppliers and orders are illustrative. Data is stored on
 Open **Explore concepts → Education** or visit `http://127.0.0.1:5173/?demo=education`. Udaan Learning Studio is a fictional coaching academy. The public site shows upcoming courses, teacher-linked YouTube playlists, and free or paid material previews. A teacher desk can add courses, public YouTube playlist links, materials, paper schedules and marks. The student portal shows sample student profiles, upcoming papers, recorded scores and subject performance; teacher changes appear there immediately. **Reset demo** restores the sample data.
 
 The initial playlists are empty so a teacher can demonstrate adding their own real YouTube playlist URL without implying a fictional teacher owns someone else's videos. Sample free materials open short in-page previews; teacher-added HTTPS links can open full free resources. Paid material is a locked preview only: there is no checkout, account access control, file storage or payment. Student names and marks are fictional and stored only in this browser. Do not enter real student data.
+
+## Ecommerce journey demo
+
+Open **Explore concepts → Ecommerce** or visit `http://127.0.0.1:5173/?demo=ecommerce`. Aurá Living Goods is a fictional home-goods store. Browse categories and offers, search products, save a wishlist, add to bag, apply a coupon and place a sample order. The admin studio shows the same stock and orders, with product, category, offer, banner and coupon controls plus illustrative sales, margin and campaign signals. No real checkout gateway, shipping or visitor identification is connected; sample records and local actions stay in browser storage.
+
+## Hotel journey demo
+
+Open **Explore concepts → Hotels & stays** or visit `http://127.0.0.1:5173/?demo=hotel`. The Haveli House is a fictional Jaipur hotel. Choose dates and guests, compare room availability, view a stay quote, try the sample offer code `STAY3`, and place a local demo booking without payment details. The owner desk shares that booking in its room calendar and reservation list, and allows sample rate, inventory and offer changes. Its occupancy, booking value and source figures use illustrative data, not real hotel performance. The scripted stay guide answers approved sample questions; no hotel, AI model or payment provider is connected.
 
 ## Content and contacts
 

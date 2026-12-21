@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BookOpen, Check, ClipboardCheck, FileText, MessageSquareText, ShieldCheck, Sparkles, Workflow } from 'lucide-react';
 import './ai-explain.css';
+import { gmailCompose } from './contactLinks.js';
 
 const briefs = [
   {
@@ -77,7 +78,7 @@ export function GenAIStudio() {
           </>}
         </div>
       </div>
-      <div className="ai-gen-next"><MessageSquareText size={19} /><p><strong>For a real business:</strong> connect an existing model on a server, supply approved brand and product facts, test outputs, and keep publishing under staff approval.</p><a href="mailto:kriyato.it.solutions@gmail.com?subject=Generative%20AI%20project%20for%20Kriyato">Discuss a content workflow</a></div>
+      <div className="ai-gen-next"><MessageSquareText size={19} /><p><strong>For a real business:</strong> connect an existing model on a server, supply approved brand and product facts, test outputs, and keep publishing under staff approval.</p><a href={gmailCompose("Generative AI project for Kriyato")} target="_blank" rel="noreferrer">Discuss a content workflow</a></div>
     </div>
   </section>;
 }
@@ -89,5 +90,5 @@ export function AIProjectInputs() {
     ['A decision owner', 'The person who will review customer-facing outputs and exceptions.'],
     ['System access', 'Only if the workflow must read data or prepare actions in your tools.'],
   ];
-  return <section id="ai-start" className="ai-section ai-start"><div className="ai-wrap ai-start-grid"><div><span className="ai-kicker">WHAT WE NEED TO START</span><h2>Bring a real task.<br /><em>We can shape the rest.</em></h2><p>Bring one real task. We’ll shape the model, data, and review around it.</p><a href="mailto:kriyato.it.solutions@gmail.com?subject=AI%20project%20idea%20for%20Kriyato">Share your AI project idea</a></div><div className="ai-start-list">{inputs.map(([name, detail]) => <div key={name}><Check size={17} /><div><strong>{name}</strong><p>{detail}</p></div></div>)}</div></div></section>;
+  return <section id="ai-start" className="ai-section ai-start"><div className="ai-wrap ai-start-grid"><div><span className="ai-kicker">WHAT WE NEED TO START</span><h2>Bring a real task.<br /><em>We can shape the rest.</em></h2><p>Bring one real task. We’ll shape the model, data, and review around it.</p><a href={gmailCompose("AI project idea for Kriyato")} target="_blank" rel="noreferrer">Share your AI project idea</a></div><div className="ai-start-list">{inputs.map(([name, detail]) => <div key={name}><Check size={17} /><div><strong>{name}</strong><p>{detail}</p></div></div>)}</div></div></section>;
 }

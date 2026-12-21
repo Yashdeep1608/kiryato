@@ -124,7 +124,7 @@ export function startPageTracking() {
     if (action) trackEvent('demo_action', { demo, action });
     const href = target.getAttribute('href') || '';
     let channel = '';
-    if (href.startsWith('mailto:')) channel = 'email';
+    if (href.startsWith('mailto:') || href.startsWith('https://mail.google.com/mail/')) channel = 'email';
     else if (href.includes('wa.me/')) channel = 'whatsapp';
     else if (href.includes('instagram.com/')) channel = 'instagram';
     if (channel) trackEvent('contact_click', { demo, channel });

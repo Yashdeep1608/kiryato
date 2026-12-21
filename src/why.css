@@ -1,0 +1,135 @@
+.why-grid {
+  gap: clamp(42px, 8vw, 120px);
+}
+
+.why-card {
+  isolation: isolate;
+  background: radial-gradient(circle at 50% 49%, #e6fbf6 0, #d9f1eb 46%, #cce9e3 100%);
+  box-shadow: inset 0 0 0 1px #ffffffa8;
+}
+
+.why-card::before {
+  content: '';
+  position: absolute;
+  inset: -45%;
+  z-index: -1;
+  background: conic-gradient(from 0deg, transparent 0deg 80deg, #ffffff55 112deg, transparent 145deg 360deg);
+  animation: why-light-sweep 18s linear infinite;
+}
+
+.why-card-top,
+.why-card-bottom {
+  position: relative;
+  z-index: 3;
+}
+
+.why-card-top span:last-child {
+  color: #087d79;
+  animation: why-twinkle 5s ease-in-out infinite;
+}
+
+.why-graphic {
+  z-index: 1;
+}
+
+.why-graphic .graphic-ring {
+  border-color: #168e8350;
+  animation: why-ring-breathe 7s ease-in-out infinite;
+}
+
+.why-graphic .ring-a {
+  width: min(64%, 300px);
+  aspect-ratio: 1;
+  height: auto;
+}
+
+.why-graphic .ring-b {
+  width: min(86%, 405px);
+  aspect-ratio: 1;
+  height: auto;
+  animation-delay: -3.5s;
+}
+
+.why-mascot-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: #3cdbcf6b;
+  filter: blur(48px);
+  animation: why-glow 5s ease-in-out infinite;
+}
+
+.why-mascot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(62%, 325px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 21px #075b5b30);
+  animation: why-hover 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.why-graphic .graphic-label {
+  z-index: 2;
+  border-color: #b5ddd3;
+  border-radius: 999px;
+  box-shadow: 0 9px 24px #0c676018;
+  animation: why-label-float 5s ease-in-out infinite;
+}
+
+.why-graphic .label-one { top: 26%; left: 7%; }
+.why-graphic .label-two { top: 30%; right: 6%; animation-delay: -1.8s; }
+.why-graphic .label-three { bottom: 23%; left: 12%; animation-delay: -3.3s; }
+
+.why-spark {
+  position: absolute;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #11bfae;
+  box-shadow: 0 0 0 6px #11bfae24;
+  animation: why-spark-pulse 3s ease-in-out infinite;
+}
+
+.why-spark-one { top: 17%; right: 29%; }
+.why-spark-two { bottom: 16%; right: 23%; animation-delay: -1.5s; }
+
+.why-copy h2 { max-width: 650px; }
+.why-copy > p { max-width: 560px; }
+
+@keyframes why-light-sweep { to { transform: rotate(360deg); } }
+@keyframes why-hover { 0%, 100% { transform: translateY(3px) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+@keyframes why-ring-breathe { 0%, 100% { transform: scale(.97); opacity: .55; } 50% { transform: scale(1.035); opacity: 1; } }
+@keyframes why-glow { 0%, 100% { opacity: .42; transform: scale(.85); } 50% { opacity: .75; transform: scale(1.08); } }
+@keyframes why-label-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes why-spark-pulse { 0%, 100% { opacity: .35; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes why-twinkle { 0%, 100% { opacity: .55; transform: rotate(-12deg); } 50% { opacity: 1; transform: rotate(12deg); } }
+
+@media (max-width: 760px) {
+  .why-card { height: 390px; }
+  .why-mascot { width: min(60%, 280px); }
+  .why-mascot-glow { width: 190px; height: 190px; }
+}
+
+@media (max-width: 430px) {
+  .why-card { height: 350px; padding: 22px; }
+  .why-graphic .graphic-label { font-size: .61rem; padding: 6px 9px; }
+  .why-graphic .label-one { left: 4%; }
+  .why-graphic .label-two { right: 4%; }
+  .why-graphic .label-three { left: 7%; bottom: 22%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-card::before,
+  .why-card-top span:last-child,
+  .why-graphic .graphic-ring,
+  .why-mascot-glow,
+  .why-mascot,
+  .why-graphic .graphic-label,
+  .why-spark { animation: none; }
+  .why-mascot { will-change: auto; }
+}
