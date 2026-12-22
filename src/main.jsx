@@ -11,6 +11,7 @@ import HotelJourney from './HotelJourney.jsx';
 import LeadWidget from './LeadWidget.jsx';
 import { contactEmail, copyContactEmail, gmailCompose } from './contactLinks.js';
 import HeroScenes from './HeroScenes.jsx';
+import PreviewScene from './PreviewScene.jsx';
 import whyMascot from '../marketing/brand/mascot-concepts/kriyato-mascot.png';
 import './style.css';
 import './ai-home.css';
@@ -35,15 +36,6 @@ const sectors = [
   { id: 'ecommerce', name: 'Ecommerce', icon: ShoppingBag, className: 'ecommerce', eyebrow: 'From discovery to delivery', title: 'A store people want to explore.', pitch: 'Make browsing feel effortless, then connect the bag and checkout to stock, orders, offers and the signals behind each sale.', brand: 'Aurá Living Goods', tag: 'Commerce flow' },
   { id: 'hotel', name: 'Hotels & stays', icon: BedDouble, className: 'hotel', eyebrow: 'A stay begins before arrival', title: 'From first look to a room booked.', pitch: 'Help guests choose the right stay while the team sees room availability, bookings, rates and where new interest comes from.', brand: 'The Haveli House', tag: 'Direct booking' },
 ];
-
-const previewMoments = {
-  medical: { action: 'Visit enquiry', outcome: 'Reception ready', detail: 'Next step shown' },
-  education: { action: 'Lesson opened', outcome: 'Progress updated', detail: 'Practice in view' },
-  decor: { action: 'Project explored', outcome: 'Brief started', detail: 'Ideas take shape' },
-  food: { action: 'Sweet box added', outcome: 'Stock updated', detail: 'Order in motion' },
-  ecommerce: { action: 'Piece added to bag', outcome: 'Order ready', detail: 'Stock & sales in sync' },
-  hotel: { action: 'Dates selected', outcome: 'Room reserved', detail: 'Calendar in sync' },
-};
 
 const services = [
   { number: '01', icon: Globe2, title: 'Websites that open doors', text: 'Give people a clear reason to choose you, explore your work, and get in touch.', tags: ['Business websites', 'Landing pages', 'Service catalogs'] },
@@ -147,8 +139,14 @@ function AIShowcase() {
 }
 
 function PreviewArt({ sector, large = false }) {
-  const moment = previewMoments[sector.id];
-  return <div className={`preview-art ${sector.className} ${large ? 'preview-art-large' : ''}`}><div className="preview-art-top"><span className="preview-brand-mark"><sector.icon size={15} /></span><span className="preview-brand-name">{sector.brand}</span><span className="preview-nav-text">About&nbsp;&nbsp; Services&nbsp;&nbsp; Contact</span></div><div className="preview-art-body"><div className="preview-art-copy"><small>{sector.eyebrow}</small><strong>{sector.title}</strong><span>Explore services <ArrowUpRight size={12} /></span></div><div className="preview-art-shape"><sector.icon strokeWidth={1} /></div><div className="preview-motion" aria-hidden="true"><div className="preview-motion-cue"><span className="preview-motion-dot" /> A MOMENT IN MOTION</div><div className="preview-motion-card preview-motion-action"><span className="preview-motion-icon"><sector.icon size={15} /></span><span><b>{moment.action}</b><small>{moment.detail}</small></span></div><div className="preview-motion-card preview-motion-outcome"><span className="preview-motion-check"><Check size={14} /></span><span><b>{moment.outcome}</b><small>Concept workflow</small></span></div><div className="preview-motion-track"><span /></div></div></div><div className="preview-art-bottom"><span>Thoughtful by design</span><span>Discover more ↗</span></div></div>;
+  return <div className={`preview-art ${sector.className} ${large ? 'preview-art-large' : ''}`}>
+    <div className="preview-art-top"><span className="preview-brand-mark"><sector.icon size={15} /></span><span className="preview-brand-name">{sector.brand}</span><span className="preview-nav-text">About&nbsp;&nbsp; Services&nbsp;&nbsp; Contact</span></div>
+    <div className="preview-art-body">
+      <div className="preview-art-copy"><small>{sector.eyebrow}</small><strong>{sector.title}</strong><span>Explore services <ArrowUpRight size={12} /></span></div>
+      <PreviewScene sector={sector.id} />
+    </div>
+    <div className="preview-art-bottom"><span>Thoughtful by design</span><span>Discover more ↗</span></div>
+  </div>;
 }
 
 function Concepts({ onSelect }) {

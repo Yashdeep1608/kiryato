@@ -1,137 +1,180 @@
-/* Short, self-running stories inside the fictional homepage concepts. */
-.preview-art-shape {
-  animation: preview-halo 8s ease-in-out infinite;
+/* The scene owns its own layout cell, so animated elements cannot cover the title. */
+.preview-art {
+  height: 262px;
 }
 
-.preview-art.education .preview-art-shape { animation-delay: -2s; }
-.preview-art.decor .preview-art-shape { animation-delay: -4s; }
-.preview-art.food .preview-art-shape { animation-delay: -6s; }
-
-.preview-motion {
-  position: absolute;
-  z-index: 3;
-  top: 28px;
-  right: 0;
-  width: 42%;
-  max-width: 190px;
-  color: var(--deep);
-  pointer-events: none;
-}
-
-.preview-motion-cue {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 5px;
-  margin-bottom: 10px;
-  font: 800 .52rem/1.2 Manrope, sans-serif;
-  letter-spacing: .1em;
-  white-space: nowrap;
-}
-
-.preview-motion-dot {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px #ffffff9c;
-  animation: preview-dot 2s ease-in-out infinite;
-}
-
-.preview-motion-card {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 47px;
-  padding: 7px 8px;
-  background: #fffffff0;
-  border: 1px solid #ffffff;
-  border-radius: 7px;
-  box-shadow: 0 8px 20px #253a3226;
-  opacity: 0;
-  text-align: left;
-}
-
-.preview-motion-card > span:last-child { min-width: 0; }
-.preview-motion-card b,
-.preview-motion-card small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.preview-motion-card b { font: 800 .67rem/1.25 Manrope, sans-serif; }
-.preview-motion-card small { margin-top: 2px; font: 600 .52rem/1.2 Manrope, sans-serif; opacity: .68; }
-.preview-motion-icon,
-.preview-motion-check {
+.preview-art-body {
   display: grid;
-  place-items: center;
-  width: 27px;
-  height: 27px;
-  flex: none;
-  border-radius: 5px;
-  background: var(--light);
+  grid-template-columns: minmax(0, 1fr) minmax(0, .86fr);
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  height: auto;
+  flex: 1;
+}
+
+.preview-art-copy {
+  max-width: none;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.preview-art-copy strong {
+  overflow-wrap: anywhere;
+}
+
+.preview-scene {
+  position: relative;
+  width: 100%;
+  height: 154px;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #ffffffa8;
+  border-radius: 14px;
+  background: #ffffff75;
+  box-shadow: 0 15px 28px #213b3122;
+  color: var(--deep);
+  font-family: Manrope, sans-serif;
+}
+
+.preview-scene::before {
+  content: '';
+  position: absolute;
+  inset: auto -18% -72% 8%;
+  height: 120%;
+  border-radius: 50%;
+  background: var(--art);
+  opacity: .38;
+  z-index: -1;
+}
+
+/* Clinic: a pulse reaches the reception desk. */
+.scene-medical-pulse {
+  position: absolute;
+  top: 22%;
+  left: 11%;
+  right: 11%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   color: var(--accent);
 }
-.preview-motion-check { color: #fff; background: var(--accent); }
-.preview-motion-action { animation: preview-action 8s ease-in-out infinite; }
-.preview-motion-outcome { margin: 7px 0 0 11px; animation: preview-outcome 8s ease-in-out infinite; }
-.preview-art.education .preview-motion-card,
-.preview-art.education .preview-motion-track span { animation-delay: -2s; }
-.preview-art.decor .preview-motion-card,
-.preview-art.decor .preview-motion-track span { animation-delay: -4s; }
-.preview-art.food .preview-motion-card,
-.preview-art.food .preview-motion-track span { animation-delay: -6s; }
 
-.preview-motion-track {
-  height: 3px;
-  margin: 10px 3px 0;
-  border-radius: 4px;
-  background: #ffffff8c;
-  overflow: hidden;
-}
-.preview-motion-track span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: left;
+.scene-medical-pulse svg { flex: none; }
+.scene-medical-wave {
+  height: 27px;
+  flex: 1;
   background: var(--accent);
-  animation: preview-progress 8s linear infinite;
+  clip-path: polygon(0 48%, 20% 48%, 29% 16%, 38% 84%, 47% 37%, 55% 48%, 100% 48%, 100% 57%, 52% 57%, 46% 48%, 38% 100%, 29% 35%, 24% 57%, 0 57%);
+  transform-origin: left;
+  animation: clinic-pulse 3.8s ease-in-out infinite;
 }
 
-@keyframes preview-halo {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.055); }
+.scene-medical-visit {
+  position: absolute;
+  left: 16%;
+  right: 10%;
+  bottom: 14%;
+  display: grid;
+  gap: 3px;
+  padding: 8px 33px 9px 11px;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 7px 15px #14545026;
+  animation: clinic-arrive 5s ease-in-out infinite;
 }
-@keyframes preview-dot {
-  0%, 100% { opacity: .65; transform: scale(.8); }
-  50% { opacity: 1; transform: scale(1.2); }
+
+.scene-medical-visit span,
+.scene-education-top span,
+.scene-decor-brief,
+.scene-food-ticket span,
+.scene-food-stock span,
+.scene-hotel-calendar > span,
+.scene-hotel-room strong { font: 800 .53rem/1.2 Manrope, sans-serif; letter-spacing: .08em; }
+.scene-medical-visit span { color: var(--accent); }
+.scene-medical-visit strong { font-size: .76rem; }
+.scene-medical-visit i { position: absolute; right: 11px; top: 14px; color: var(--accent); }
+
+/* Coaching: lesson progress fills and the score rises. */
+.scene-education-top { position: absolute; left: 11%; top: 19%; display: flex; align-items: center; gap: 8px; color: var(--accent); }
+.scene-education-bars { position: absolute; left: 13%; right: 28%; bottom: 22%; display: grid; gap: 8px; }
+.scene-education-bars i { display: block; height: 7px; border-radius: 7px; background: var(--accent); transform-origin: left; animation: lesson-fill 5s ease-in-out infinite; }
+.scene-education-bars i:nth-child(1) { width: 88%; }
+.scene-education-bars i:nth-child(2) { width: 68%; animation-delay: -.7s; }
+.scene-education-bars i:nth-child(3) { width: 48%; animation-delay: -1.4s; }
+.scene-education-score { position: absolute; right: 7%; bottom: 20%; padding: 7px 8px; border-radius: 7px; color: #fff; background: var(--accent); font-size: .67rem; font-weight: 800; animation: score-rise 5s ease-in-out infinite; }
+
+/* Interiors: a mood board fans out into a project brief. */
+.scene-decor-board { position: absolute; inset: 17% 22% 23% 13%; }
+.scene-decor-board span { position: absolute; width: 55%; height: 90%; border: 3px solid #fff; border-radius: 8px; box-shadow: 0 8px 13px #422b2226; transform-origin: 50% 85%; animation: mood-fan 6s ease-in-out infinite; }
+.scene-decor-board span:nth-child(1) { left: 5%; background: #c69474; animation-delay: -.6s; }
+.scene-decor-board span:nth-child(2) { left: 25%; background: #e9c9ac; animation-delay: -1.2s; }
+.scene-decor-board span:nth-child(3) { left: 45%; background: #8f735f; animation-delay: -1.8s; }
+.scene-decor-icon { position: absolute; top: 21%; right: 10%; color: var(--deep); animation: decor-glow 4s ease-in-out infinite; }
+.scene-decor-brief { position: absolute; right: 8%; bottom: 12%; display: flex; align-items: center; gap: 4px; padding: 6px 7px; border-radius: 5px; background: #fff; color: var(--deep); box-shadow: 0 5px 12px #422b2226; }
+
+/* Food: a sale ticket moves while stock indicators update. */
+.scene-food-ticket { position: absolute; top: 17%; left: 11%; display: flex; align-items: center; gap: 7px; padding: 10px 11px; background: #fff9f1; border: 1px dashed #cd8e73; border-radius: 6px; box-shadow: 0 8px 17px #7e38201c; animation: ticket-slide 5.2s ease-in-out infinite; }
+.scene-food-ticket svg { color: var(--accent); flex: none; }
+.scene-food-ticket strong { font-size: .65rem; color: var(--accent); }
+.scene-food-stock { position: absolute; left: 15%; right: 12%; bottom: 18%; display: flex; align-items: center; gap: 7px; padding: 9px; border-radius: 6px; background: #fff; }
+.scene-food-stock span { margin-right: auto; }
+.scene-food-stock i { width: 11px; height: 11px; border-radius: 3px; background: var(--accent); animation: stock-shift 2.4s ease-in-out infinite; }
+.scene-food-stock i:nth-of-type(2) { animation-delay: -.8s; }
+.scene-food-stock i:nth-of-type(3) { animation-delay: -1.6s; }
+
+/* Commerce: an item travels from product to bag. */
+.scene-commerce-product { position: absolute; left: 10%; top: 16%; width: 42%; height: 65%; padding: 8px; border-radius: 7px; background: #fff; box-shadow: 0 8px 16px #365b4827; }
+.scene-commerce-product-art { display: block; width: 100%; height: 65%; border-radius: 4px; background: linear-gradient(135deg, #d9a583, #a36e5c); }
+.scene-commerce-product i { display: block; height: 4px; margin-top: 5px; border-radius: 4px; background: #c8d2c9; }
+.scene-commerce-product i:last-child { width: 62%; }
+.scene-commerce-item { position: absolute; left: 43%; top: 42%; width: 12px; height: 12px; border: 2px solid #fff; border-radius: 3px; background: var(--accent); box-shadow: 0 3px 7px #2a312c35; animation: item-to-bag 4.5s ease-in-out infinite; }
+.scene-commerce-bag { position: absolute; right: 13%; bottom: 23%; color: var(--accent); animation: bag-lift 4.5s ease-in-out infinite; }
+.scene-commerce-bag b { position: absolute; top: -7px; right: -9px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--deep); color: #fff; font-size: .55rem; }
+
+/* Hotel: dates light up and a room becomes ready. */
+.scene-hotel-calendar { position: absolute; top: 13%; left: 11%; right: 11%; padding: 9px; border-radius: 7px; background: #fff; box-shadow: 0 8px 15px #35281e24; }
+.scene-hotel-calendar > span { color: var(--accent); }
+.scene-hotel-calendar > div { display: flex; gap: 5px; margin-top: 8px; }
+.scene-hotel-calendar i { flex: 1; padding: 5px 0; border-radius: 4px; text-align: center; font: 800 .7rem Manrope, sans-serif; font-style: normal; background: var(--light); animation: date-select 4.8s ease-in-out infinite; }
+.scene-hotel-calendar i:nth-child(2) { animation-delay: -1.6s; }
+.scene-hotel-calendar i:nth-child(3) { animation-delay: -3.2s; }
+.scene-hotel-room { position: absolute; left: 20%; right: 12%; bottom: 10%; display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 7px 9px; border-radius: 6px; background: var(--deep); color: #fff; animation: room-ready 4.8s ease-in-out infinite; }
+
+@keyframes clinic-pulse { 0%, 100% { transform: scaleX(.15); opacity: .2; } 55% { transform: scaleX(1); opacity: 1; } }
+@keyframes clinic-arrive { 0%, 16%, 100% { transform: translateY(12px); opacity: .45; } 40%, 78% { transform: translateY(0); opacity: 1; } }
+@keyframes lesson-fill { 0%, 100% { transform: scaleX(.18); } 55% { transform: scaleX(1); } }
+@keyframes score-rise { 0%, 20%, 100% { transform: translateY(10px) scale(.85); opacity: .4; } 50%, 80% { transform: translateY(0) scale(1); opacity: 1; } }
+@keyframes mood-fan { 0%, 100% { transform: rotate(-7deg) translateX(-5px); } 50% { transform: rotate(8deg) translateX(5px); } }
+@keyframes decor-glow { 0%, 100% { filter: drop-shadow(0 0 0 transparent); transform: rotate(-5deg); } 50% { filter: drop-shadow(0 0 10px #fff); transform: rotate(5deg); } }
+@keyframes ticket-slide { 0%, 100% { transform: translateX(-12px) rotate(-3deg); } 50% { transform: translateX(13px) rotate(2deg); } }
+@keyframes stock-shift { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes item-to-bag { 0%, 12%, 100% { transform: translate(0, 0) scale(1); opacity: 0; } 22% { opacity: 1; } 62% { transform: translate(72px, 27px) scale(.6); opacity: 1; } 75% { opacity: 0; } }
+@keyframes bag-lift { 0%, 40%, 100% { transform: translateY(0); } 65% { transform: translateY(-6px); } }
+@keyframes date-select { 0%, 100% { background: var(--light); color: var(--deep); } 45%, 65% { background: var(--accent); color: #fff; } }
+@keyframes room-ready { 0%, 20%, 100% { transform: translateY(9px); opacity: .55; } 45%, 82% { transform: translateY(0); opacity: 1; } }
+
+@media (max-width: 760px) {
+  .preview-art { height: auto; min-height: 330px; }
+  .preview-art-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 132px; gap: 10px; align-content: center; padding: 12px 0; }
+  .preview-art-copy { gap: 7px; }
+  .preview-art-copy strong { font-size: clamp(1.25rem, 5vw, 1.6rem); line-height: 1.12; }
+  .preview-scene { height: 132px; }
+  .preview-nav-text { display: none; }
 }
-@keyframes preview-action {
-  0%, 100% { opacity: 0; transform: translate(12px, 8px) scale(.94); }
-  8%, 68% { opacity: 1; transform: translate(0, 0) scale(1); }
-  82% { opacity: 0; transform: translate(-8px, -5px) scale(.97); }
+
+@media (max-width: 380px) {
+  .preview-art { padding: 15px 17px 13px; }
+  .preview-art-body { grid-template-rows: auto 112px; }
+  .preview-scene { height: 112px; }
+  .scene-education-top span, .scene-medical-visit span, .scene-food-ticket span, .scene-hotel-room strong { font-size: .45rem; }
+  .scene-commerce-item { animation-name: item-to-bag-small; }
 }
-@keyframes preview-outcome {
-  0%, 35%, 100% { opacity: 0; transform: translate(12px, 8px) scale(.94); }
-  46%, 84% { opacity: 1; transform: translate(0, 0) scale(1); }
-  96% { opacity: 0; transform: translate(-8px, -5px) scale(.97); }
-}
-@keyframes preview-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-@media (max-width: 480px) {
-  .preview-motion { width: 43%; top: 37px; }
-  .preview-motion-cue { font-size: .45rem; letter-spacing: .04em; }
-  .preview-motion-card { gap: 5px; padding: 6px; }
-  .preview-motion-card b { font-size: .59rem; }
-  .preview-motion-card small { font-size: .48rem; }
-  .preview-motion-icon,
-  .preview-motion-check { width: 23px; height: 23px; }
-}
+
+@keyframes item-to-bag-small { 0%, 12%, 100% { transform: translate(0, 0) scale(1); opacity: 0; } 22% { opacity: 1; } 62% { transform: translate(55px, 20px) scale(.6); opacity: 1; } 75% { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .preview-art-shape,
-  .preview-motion-dot,
-  .preview-motion-card,
-  .preview-motion-track span,
-  .preview-motion-card { opacity: 1; transform: none; }
-  .preview-motion-track span { transform: scaleX(1); }
+  .preview-scene *, .preview-scene *::before, .preview-scene *::after { animation: none !important; transform: none !important; opacity: 1 !important; }
 }
