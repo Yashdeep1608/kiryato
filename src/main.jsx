@@ -12,6 +12,7 @@ import LeadWidget from './LeadWidget.jsx';
 import { contactEmail, copyContactEmail, gmailCompose } from './contactLinks.js';
 import HeroScenes from './HeroScenes.jsx';
 import PreviewScene from './PreviewScene.jsx';
+import { demoFromLocation, demoPath, demoSlugs } from './demoRoutes.js';
 import whyMascot from '../marketing/brand/mascot-concepts/kriyato-mascot.png';
 import './style.css';
 import './ai-home.css';
@@ -23,6 +24,7 @@ import './services.css';
 import './process.css';
 import './faq.css';
 import './contact.css';
+import './seo-links.css';
 
 const email = contactEmail;
 const whatsapp = 'https://wa.me/919352028422?text=Hi%20Kriyato%2C%20I%27d%20like%20to%20discuss%20a%20project.';
@@ -47,7 +49,7 @@ const services = [
 ];
 
 function Logo({ light = false }) {
-  return <a className={`logo ${light ? 'logo-light' : ''}`} href="#top" aria-label="Kriyato home"><img src="./assets/logos/logo3.png" alt="" /><span>KRIYATO<span className="logo-dot">.</span></span></a>;
+  return <a className={`logo ${light ? 'logo-light' : ''}`} href="/" aria-label="Kriyato home"><img src="/assets/logos/logo3.png" alt="" /><span>KRIYATO<span className="logo-dot">.</span></span></a>;
 }
 
 function SiteHeader() {
@@ -135,7 +137,7 @@ function Services() {
 }
 
 function AIShowcase() {
-  return <section className="ai-showcase"><div className="ai-showcase-glow glow-one" aria-hidden="true" /><div className="ai-showcase-glow glow-two" aria-hidden="true" /><div className="container ai-showcase-grid"><div className="ai-showcase-copy"><span className="ai-showcase-eyebrow"><span className="ai-showcase-eyebrow-star">✳</span> AI THAT MOVES WORK FORWARD</span><h2>A question arrives.<br /><em>A workflow wakes up.</em></h2><p>Capture the request, check the right business facts, and prepare a useful reply for your team to review.</p><div className="ai-showcase-points"><span><MessageCircle size={16} /> Understand intent</span><span><Database size={16} /> Check your data</span><span><ShieldCheck size={16} /> Keep people in control</span></div><div className="ai-showcase-actions"><a className="ai-showcase-primary" href="?demo=ai#ai-workspace">Watch the workflow <ArrowUpRight size={17} /></a><a className="ai-showcase-secondary" href="?demo=ai#ai-gen">Explore AI demos <ArrowRight size={16} /></a></div><small>Interactive concept · scripted responses, no live model</small></div><a className="ai-showcase-console" href="?demo=ai#ai-workspace" aria-label="Open the AI workflow concept demo"><div className="ai-console-top"><span className="ai-console-dots"><i /><i /><i /></span><span>WORKFLOW / 01</span><b><span /> CONCEPT PREVIEW</b></div><div className="ai-console-body"><div className="ai-console-query"><span className="ai-console-avatar"><MessageCircle size={17} /></span><div><small>INCOMING QUESTION</small><strong>“Is there a weekend revision batch for Class 10? My child needs maths help.”</strong></div></div><div className="ai-console-processor"><div className="ai-processor-orbit orbit-a" /><div className="ai-processor-orbit orbit-b" /><span className="ai-processor-core"><Bot size={29} /></span><div className="ai-processor-label">AI WORKFLOW <span className="ai-typing-dots"><i /><i /><i /></span></div></div><div className="ai-console-tasks"><div><span><Check size={13} /></span><strong>Identify the request</strong><small>Class 10 · weekend · maths</small></div><div><span><Database size={13} /></span><strong>Check approved details</strong><small>Schedule · price · subject support</small></div><div><span><ShieldCheck size={13} /></span><strong>Prepare for review</strong><small>No invented batch or fee</small></div></div><div className="ai-console-result"><span className="ai-result-spark"><Sparkles size={17} /></span><div><small>READY FOR THE TEAM</small><strong>Reply drafted. Missing details flagged.</strong></div><ArrowUpRight size={17} /></div></div><span className="ai-console-open">Explore the full workflow <ArrowUpRight size={15} /></span></a></div></section>;
+  return <section className="ai-showcase"><div className="ai-showcase-glow glow-one" aria-hidden="true" /><div className="ai-showcase-glow glow-two" aria-hidden="true" /><div className="container ai-showcase-grid"><div className="ai-showcase-copy"><span className="ai-showcase-eyebrow"><span className="ai-showcase-eyebrow-star">✳</span> AI THAT MOVES WORK FORWARD</span><h2>A question arrives.<br /><em>A workflow wakes up.</em></h2><p>Capture the request, check the right business facts, and prepare a useful reply for your team to review.</p><div className="ai-showcase-points"><span><MessageCircle size={16} /> Understand intent</span><span><Database size={16} /> Check your data</span><span><ShieldCheck size={16} /> Keep people in control</span></div><div className="ai-showcase-actions"><a className="ai-showcase-primary" href="/demos/ai#ai-workspace">Watch the workflow <ArrowUpRight size={17} /></a><a className="ai-showcase-secondary" href="/demos/ai#ai-gen">Explore AI demos <ArrowRight size={16} /></a></div><small>Interactive concept · scripted responses, no live model</small></div><a className="ai-showcase-console" href="/demos/ai#ai-workspace" aria-label="Open the AI workflow concept demo"><div className="ai-console-top"><span className="ai-console-dots"><i /><i /><i /></span><span>WORKFLOW / 01</span><b><span /> CONCEPT PREVIEW</b></div><div className="ai-console-body"><div className="ai-console-query"><span className="ai-console-avatar"><MessageCircle size={17} /></span><div><small>INCOMING QUESTION</small><strong>“Is there a weekend revision batch for Class 10? My child needs maths help.”</strong></div></div><div className="ai-console-processor"><div className="ai-processor-orbit orbit-a" /><div className="ai-processor-orbit orbit-b" /><span className="ai-processor-core"><Bot size={29} /></span><div className="ai-processor-label">AI WORKFLOW <span className="ai-typing-dots"><i /><i /><i /></span></div></div><div className="ai-console-tasks"><div><span><Check size={13} /></span><strong>Identify the request</strong><small>Class 10 · weekend · maths</small></div><div><span><Database size={13} /></span><strong>Check approved details</strong><small>Schedule · price · subject support</small></div><div><span><ShieldCheck size={13} /></span><strong>Prepare for review</strong><small>No invented batch or fee</small></div></div><div className="ai-console-result"><span className="ai-result-spark"><Sparkles size={17} /></span><div><small>READY FOR THE TEAM</small><strong>Reply drafted. Missing details flagged.</strong></div><ArrowUpRight size={17} /></div></div><span className="ai-console-open">Explore the full workflow <ArrowUpRight size={15} /></span></a></div></section>;
 }
 
 function PreviewArt({ sector, large = false }) {
@@ -149,8 +151,8 @@ function PreviewArt({ sector, large = false }) {
   </div>;
 }
 
-function Concepts({ onSelect }) {
-  return <section id="concepts" className="concepts section-pad"><div className="container"><div className="section-heading concepts-heading"><div><span className="eyebrow"><span className="eyebrow-line" /> BUSINESS JOURNEYS TO EXPLORE</span><h2>See the work behind<br /><span>a better website.</span></h2></div></div><div className="concept-grid">{sectors.map((sector) => <button type="button" className="concept-card" key={sector.id} onClick={() => onSelect(sector.id)} aria-label={`Open ${sector.name} concept preview`}><PreviewArt sector={sector} /><div className="concept-card-bottom"><div><span>INTERACTIVE CONCEPT · {sector.tag.toUpperCase()}</span><h3>{sector.name}</h3><p>{sector.pitch}</p><strong className="concept-card-cta">Explore the journey <ArrowRight size={15} /></strong></div><span className="concept-arrow"><ArrowUpRight size={22} /></span></div></button>)}</div><div className="concept-tail"><span>Built to start a conversation.</span></div></div></section>;
+function Concepts() {
+  return <section id="concepts" className="concepts section-pad"><div className="container"><div className="section-heading concepts-heading"><div><span className="eyebrow"><span className="eyebrow-line" /> BUSINESS JOURNEYS TO EXPLORE</span><h2>See the work behind<br /><span>a better website.</span></h2></div></div><div className="concept-grid">{sectors.map((sector) => <a href={demoPath(sector.id)} className="concept-card" key={sector.id} aria-label={`Open ${sector.name} concept preview`}><PreviewArt sector={sector} /><div className="concept-card-bottom"><div><span>INTERACTIVE CONCEPT · {sector.tag.toUpperCase()}</span><h3>{sector.name}</h3><p>{sector.pitch}</p><strong className="concept-card-cta">Explore the journey <ArrowRight size={15} /></strong></div><span className="concept-arrow"><ArrowUpRight size={22} /></span></div></a>)}</div><div className="concept-tail"><span>Built to start a conversation.</span></div></div></section>;
 }
 
 const processSteps = [
@@ -262,7 +264,14 @@ function Contact() {
 }
 
 function Footer() {
-  return <footer className="footer"><div className="container"><div className="footer-main"><div><Logo light /><p>Digital work with a job to do.</p></div><div className="footer-links"><div><strong>Explore</strong><a href="#services">What we do</a><a href="#concepts">Concept previews</a><a href="#process">Our approach</a></div><div><strong>Connect</strong><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><a href={enquiry} target="_blank" rel="noreferrer">Gmail</a><a href="https://instagram.com/kriyato.it.solutions" target="_blank" rel="noreferrer">Instagram</a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Kriyato. Built with intention.</span><span>India · Building for businesses worldwide</span></div></div></footer>;
+  return <footer className="footer"><div className="container"><div className="footer-main">
+    <div><Logo light /><p>Digital work with a job to do.</p></div>
+    <div className="footer-links">
+      <div><strong>Explore</strong><a href="#services">What we do</a><a href="#concepts">Concept previews</a><a href="#process">Our approach</a></div>
+      <div><strong>Live demos</strong>{sectors.map((sector) => <a href={demoPath(sector.id)} key={sector.id}>{sector.name}</a>)}<a href={demoPath('ai')}>AI playground</a></div>
+      <div><strong>Connect</strong><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><a href={enquiry} target="_blank" rel="noreferrer">Gmail</a><a href="https://instagram.com/kriyato.it.solutions" target="_blank" rel="noreferrer">Instagram</a></div>
+    </div>
+  </div><div className="footer-bottom"><span>© {new Date().getFullYear()} Kriyato. Built with intention.</span><span>India · Building for businesses worldwide</span></div></div></footer>;
 }
 
 const demoContent = {
@@ -290,8 +299,7 @@ function PreviewModal({ id, onClose, onChange }) {
 }
 
 function App() {
-  const [preview, setPreview] = useState(null);
-  const demo = new URLSearchParams(window.location.search).get('demo');
+  const demo = demoFromLocation();
   if (demo === 'decor') return <DecorJourney />;
   if (demo === 'medical') return <MedicalJourney />;
   if (demo === 'food') return <FoodJourney />;
@@ -299,16 +307,15 @@ function App() {
   if (demo === 'ai') return <AIJourney />;
   if (demo === 'ecommerce') return <EcommerceJourney />;
   if (demo === 'hotel') return <HotelJourney />;
-  const openPreview = (id) => {
-    if (id === 'decor') window.location.href = '?demo=decor';
-    else if (id === 'medical') window.location.href = '?demo=medical';
-    else if (id === 'food') window.location.href = '?demo=food';
-    else if (id === 'education') window.location.href = '?demo=education';
-    else if (id === 'ecommerce') window.location.href = '?demo=ecommerce';
-    else if (id === 'hotel') window.location.href = '?demo=hotel';
-    else setPreview(id);
-  };
-  return <><SiteHeader /><main><Hero /><Intro /><Services /><AIShowcase /><Concepts onSelect={openPreview} /><Process /><Why /><Faq /><Contact /></main><Footer /><PreviewModal id={preview} onClose={() => setPreview(null)} /></>;
+  return <><SiteHeader /><main><Hero /><Intro /><Services /><AIShowcase /><Concepts /><Process /><Why /><Faq /><Contact /></main><Footer /></>;
 }
 
-createRoot(document.getElementById('root')).render(<><App /><LeadWidget /></>);
+const legacyDemo = new URLSearchParams(window.location.search).get('demo');
+if (['/', '/index.html'].includes(window.location.pathname) && demoSlugs.includes(legacyDemo)) {
+  const url = new URL(window.location.href);
+  url.pathname = demoPath(legacyDemo);
+  url.searchParams.delete('demo');
+  window.location.replace(url.toString());
+} else {
+  createRoot(document.getElementById('root')).render(<><App /><LeadWidget /></>);
+}

@@ -1,5 +1,6 @@
 import { analyticsConfigured, firebaseConfig } from './firebaseConfig.js';
 import { demoIds } from './leadService.js';
+import { demoFromLocation } from './demoRoutes.js';
 
 const CONSENT_KEY = 'kriyato.analytics-consent.v1';
 const INTEREST_KEY = 'kriyato.demo-interests.v1';
@@ -16,7 +17,7 @@ const buttonActions = new Map([
 let started = false;
 
 export function currentDemo() {
-  const id = new URLSearchParams(window.location.search).get('demo');
+  const id = demoFromLocation();
   return demoIds.includes(id) ? id : 'home';
 }
 

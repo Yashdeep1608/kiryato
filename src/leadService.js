@@ -1,7 +1,8 @@
 import { firebaseConfig, leadsConfigured } from './firebaseConfig.js';
+import { demoSlugs } from './demoRoutes.js';
 
 export const services = ['Website', 'Online store or bookings', 'Business portal', 'AI solution', 'Workflow automation', 'Marketing and leads', 'Other'];
-export const demoIds = ['home', 'decor', 'medical', 'food', 'education', 'ai', 'ecommerce', 'hotel'];
+export const demoIds = ['home', ...demoSlugs];
 const clean = (value, max) => String(value || '').trim().slice(0, max);
 const shortTag = (value) => clean(value, 80).replace(/[^a-zA-Z0-9 _.-]/g, '');
 

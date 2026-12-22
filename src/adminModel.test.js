@@ -6,8 +6,8 @@ test('campaign links bind source, creative and demo without losing campaign iden
   const campaign = { title: 'Education Launch', slug: 'education-launch', platform: 'instagram', medium: 'paid_social', creative: 'reel-01', target: 'education' };
   const links = campaignLinks(campaign, 'abc123');
   const url = new URL(links.landing);
-  assert.equal(url.origin, 'https://kriyato-6b350.web.app');
-  assert.equal(url.searchParams.get('demo'), 'education');
+  assert.equal(url.origin, 'https://kriyato.in');
+  assert.equal(url.pathname, '/demos/education');
   assert.equal(url.searchParams.get('utm_source'), 'instagram');
   assert.equal(url.searchParams.get('utm_content'), 'reel-01');
   assert.equal(url.searchParams.get('campaign_id'), 'abc123');

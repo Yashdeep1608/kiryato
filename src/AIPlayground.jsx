@@ -62,7 +62,7 @@ export default function AIPlayground() {
   const start = (id = promptId) => { setPromptId(id); setVisible(0); setRunKey((current) => current + 1); setRunning(true); };
 
   return <div className={`playground play-mode-${mode.id}`}>
-    <header className="play-header"><div className="play-wrap"><a href="./" className="play-brand" aria-label="Back to Kriyato"><span>✳</span> KRIYATO</a><span className="play-header-name">AI PLAYGROUND</span><a href="./" className="play-back"><ArrowLeft size={16}/> Back to Kriyato</a></div></header>
+    <header className="play-header"><div className="play-wrap"><a href="/" className="play-brand" aria-label="Back to Kriyato"><span>✳</span> KRIYATO</a><span className="play-header-name">AI PLAYGROUND</span><a href="/" className="play-back"><ArrowLeft size={16}/> Back to Kriyato</a></div></header>
     <main id="ai-workspace" className="play-main play-wrap">
       <div className="play-shell">
         <aside className="play-sidebar">

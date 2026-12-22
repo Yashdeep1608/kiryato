@@ -1,12 +1,13 @@
-export const targets = ['home', 'decor', 'medical', 'food', 'education', 'ai'];
+import { demoPath, demoSlugs } from './demoRoutes.js';
+
+export const targets = ['home', ...demoSlugs];
 export const platforms = ['instagram', 'facebook', 'whatsapp', 'other'];
 export const statuses = ['new', 'contacted', 'qualified', 'proposal', 'won', 'lost'];
-export const siteOrigin = 'https://kriyato-6b350.web.app';
+export const siteOrigin = 'https://kriyato.in';
 export const isTestLead = (lead) => Boolean(lead.name === 'Kriyato Deployment Test' || lead.utmSource === 'deployment' || lead.message?.includes('[FIREBASE DEPLOYMENT TEST]'));
 
 export function campaignLinks(campaign, id, origin = siteOrigin) {
-  const base = new URL('/', origin);
-  if (campaign.target !== 'home') base.searchParams.set('demo', campaign.target);
+  const base = new URL(campaign.target === 'home' ? '/' : demoPath(campaign.target), origin);
   base.searchParams.set('utm_source', campaign.platform);
   base.searchParams.set('utm_medium', campaign.medium || 'paid_social');
   base.searchParams.set('utm_campaign', campaign.slug);
