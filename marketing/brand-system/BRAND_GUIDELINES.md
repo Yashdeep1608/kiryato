@@ -72,3 +72,13 @@ Use high whitespace, consistent padding and generous spacing between headings an
 - [ ] Readable headline and CTA at phone size.
 - [ ] Fictional demo labels or permissioned real evidence.
 - [ ] Valid destination and approved performance/timeline claims.
+
+## Brand graphics
+
+[Browse the local gallery](../brand/graphics/index.html) for the [3D icon collection](ICON_GUIDE.md), backgrounds, connectors, indicators, CTA buttons and logo animations.
+
+- Choose 1080 x 1350 for carousel slides or 1080 x 1920 for Reels. Use geometry for a headline and grid for a technical walkthrough.
+- Pair teal arrows and buttons with light backgrounds. White versions work on dark backgrounds. Add the actual destination in the publishing platform.
+- Pair the green check or red warning with a short status label.
+- The silent [intro](../brand/graphics/motion/logo-intro.mp4) runs for two seconds and the [outro](../brand/graphics/motion/logo-outro.mp4) for three. Both use the website mark and a dark grid at 1080 x 1920, 30 fps. The outro directs viewers to kriyato.in.
+- Edit the text or colors in [render.ps1](../brand/graphics/render.ps1) if needed. Running [motion.ps1](../brand/graphics/motion.ps1) with PowerShell on Windows regenerates the stills and both MP4s using the local FFmpeg binary. It overwrites the generated exports. The text uses Segoe UI Bold as a locally available fallback.
