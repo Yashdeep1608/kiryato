@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kriyato · Social artwork</title>
+<style>
+@font-face {font-family:Inter;src:url("fonts/Inter.ttf") format("truetype");font-weight:100 900}
+* {box-sizing:border-box}
+body {margin:0;padding:36px;background:#cddbd8;font-family:Inter,Arial,sans-serif;color:#102d32}
+main {display:grid;gap:32px;justify-items:start}
+.art {position:relative;isolation:isolate;overflow:hidden;width:1080px;height:1350px;padding:74px 76px;background:#f6f8f3}
+.dark {background:radial-gradient(ellipse at 90% 88%,#15504e 0%,#0b3038 48%,#071c25 86%);color:#f8fcf8}
+header {display:flex;justify-content:space-between;align-items:center}
+.brand {display:flex;gap:14px;align-items:center;letter-spacing:.12em;font-weight:800;font-size:30px}
+.brand img {width:44px;height:44px;object-fit:contain}
+.brand b {color:#0f766e}.dark .brand b {color:#88e6cd}
+.subject {font-size:21px;font-weight:600;letter-spacing:.035em}
+h1,h2,p {margin:0}
+h1,h2 {position:relative;z-index:1;font-size:100px;letter-spacing:-.067em;line-height:1.0;font-weight:690}
+h1 em,h2 em {font-style:normal;color:#0f766e}.dark em {color:#90e4ce}
+.copy {margin-top:88px}
+.copy p {margin-top:26px;font-size:35px;line-height:1.28;letter-spacing:-.028em;max-width:820px}
+.visual {position:absolute;bottom:126px;right:112px;width:806px;height:656px;object-fit:contain}
+footer {position:absolute;left:76px;right:76px;bottom:58px;border-top:2px solid #aec0b9;padding-top:20px;display:flex;align-items:center;justify-content:space-between;font-size:21px;font-weight:530;color:#475f61}
+.dark footer {color:#a2c7c2;border-color:#3d6063}
+.flow {margin-top:102px}
+.flow div {display:grid;grid-template-columns:200px 1fr;gap:24px;padding:48px 0;border-top:2px solid #b7cdc5;align-items:baseline}
+.flow dt {font-size:26px;font-weight:650;color:#0f766e}
+.flow dd {margin:0;font-size:42px;line-height:1.12;letter-spacing:-.047em;font-weight:560}
+.cta {display:inline-block;margin-top:40px;font-size:33px;font-weight:620;color:#b0f4df;border-bottom:3px solid currentColor;padding-bottom:8px}
+.mascot {position:absolute;bottom:168px;right:120px;height:560px;width:750px;object-fit:contain}
+.reel {height:1920px}.reel header {margin-top:116px}.reel .copy {margin-top:180px}
+.reel h2 {font-size:108px}.reel .mascot {bottom:345px;height:710px}.reel footer {bottom:190px}
+</style>
+</head>
+<body><main>
+<!-- Change copy and image paths here. Each article is one export canvas. -->
+<article class="art" id="carousel-1">
+<header><div class="brand"><img src="../../../public/assets/logos/logo3.png" alt=""><span>KRIYATO<b>.</b></span></div><span class="subject">Field service</span></header>
+<div class="copy"><h1>Two visits.<br><em>One time slot.</em></h1><p>When bookings live in separate chats, a technician can be promised twice.</p></div>
+<img class="visual" src="../../brand/workflow-pairs/booking-problem.png" alt="Two appointment tiles overlap on a service board.">
+<footer><span>Scheduling concept</span><span>1 / 4</span></footer></article>
+
+<article class="art" id="carousel-2">
+<header><div class="brand"><img src="../../../public/assets/logos/logo3.png" alt=""><span>KRIYATO<b>.</b></span></div><span class="subject">The handoff</span></header>
+<div class="copy"><h2>How the clash<br><em>happens.</em></h2></div>
+<dl class="flow"><div><dt>At reception</dt><dd>A customer books a morning visit by phone.</dd></div><div><dt>In the field</dt><dd>A technician agrees to a second visit over chat.</dd></div><div><dt>On the day</dt><dd>Both customers expect the same person.</dd></div></dl>
+<footer><span>Illustrative service scenario</span><span>2 / 4</span></footer></article>
+
+<article class="art" id="carousel-3">
+<header><div class="brand"><img src="../../../public/assets/logos/logo3.png" alt=""><span>KRIYATO<b>.</b></span></div><span class="subject">The workflow</span></header>
+<div class="copy"><h2>Check the slot.<br><em>Assign the visit.</em></h2><p>A shared schedule shows who is free before the team confirms a time.</p></div>
+<img class="visual" src="../../brand/workflow-pairs/booking-solution.png" alt="Service visits occupy separate slots on a shared board.">
+<footer><span>Proposed scheduling workflow</span><span>3 / 4</span></footer></article>
+
+<article class="art dark" id="carousel-4">
+<header><div class="brand"><img src="../../../public/assets/logos/logo3.png" alt=""><span>KRIYATO<b>.</b></span></div><span class="subject">Kriyato IT Solutions</span></header>
+<div class="copy"><h2>How does your team<br><em>book a visit?</em></h2><p>Tell us where the handoff gets tricky.</p><span class="cta">Message Kriyato on WhatsApp ↗</span></div>
+<img class="mascot" src="../../brand/mascot-concepts/kriyato-mascot-resolved.png" alt="Kriyato mascot giving a thumbs-up.">
+<footer><span>Custom business workflows</span><span>4 / 4</span></footer></article>
+
+<article class="art reel dark" id="reel-cover">
+<header><div class="brand"><img src="../../../public/assets/logos/logo3.png" alt=""><span>KRIYATO<b>.</b></span></div><span class="subject">Website tour</span></header>
+<div class="copy"><h2>Where does an<br><em>enquiry go?</em></h2><p>Follow a fictional interiors studio from its visitor site to its owner’s desk.</p></div>
+<img class="mascot" src="../../brand/mascot-concepts/kriyato-mascot-investigating.png" alt="Kriyato mascot looking at a tablet.">
+<footer><span>Interactive studio concept</span></footer></article>
+
+<article class="art reel dark" id="reel-end">
+<header><div class="brand"><img src="../../../public/assets/logos/logo3.png" alt=""><span>KRIYATO<b>.</b></span></div><span class="subject">Kriyato IT Solutions</span></header>
+<div class="copy"><h2>Which handoff<br><em>slows you down?</em></h2><span class="cta">Message Kriyato on WhatsApp ↗</span></div>
+<img class="mascot" src="../../brand/mascot-concepts/kriyato-mascot-resolved.png" alt="Kriyato mascot giving a thumbs-up.">
+<footer><span>Custom business workflows</span></footer></article>
+</main></body></html>

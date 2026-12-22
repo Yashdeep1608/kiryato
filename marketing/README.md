@@ -2,6 +2,16 @@
 
 Updated 16 December 2026. Start here in a new marketing chat. These files are the working record for Kriyato's positioning, customer acquisition, content and sales. Update decisions and results here as they become known.
 
+## Brand and video assets
+
+- [Editable single-image Instagram posters](social/static-posters/templates.html) for stock counts, quote revisions and unmatched payments. [Preview the three designs](social/static-posters/preview.jpg).
+- [Website tour and short clips](video/site-tour-v1/README.md) in widescreen and vertical formats.
+- Eight-second dispatch concept showing a parcel mix-up and a proposed scan check, in [widescreen](video/dispatch-v1/cinematic.mp4) and [Reel](video/dispatch-v1/reel.mp4) formats.
+- [Field-service carousel and Reel artwork](social/workflow-kit/README.md) with editable HTML layouts and PNG exports.
+- [Sales quote and repair handover stories](social/quote-and-repair/README.md), each with a two-slide carousel, a Reel and a widescreen cut.
+- [Workflow illustration pairs](brand/workflow-pairs/README.md) cover scheduling, dispatch, quote revisions and repair handovers.
+- [Brand identity exports](brand/identity/) with transparent lockups for light and dark surfaces, a square profile image and a website share card.
+
 ## Read in this order
 
 1. [CMO_BRIEF.md](CMO_BRIEF.md) — current business facts, positioning, offers, constraints and decisions needed.
